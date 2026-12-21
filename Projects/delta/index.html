@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="HTMLFiles/pmathml.xsl"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1 plus MathML 2.0//EN"
+        "HTMLFiles/xhtml-math11-f.dtd">
+
+
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+ <title>
+  delta4src
+ </title>
+ <link href="HTMLFiles/delta4src.css" rel="stylesheet" type="text/css" />
+ <link href="../../css/common.css" rel="stylesheet" type="text/css">
+</head>
+
+<body style="background-color: rgb(255, 255, 255);">
+<!-- // *** Barra di navigazione - inizio *** // -->
+<hr align="center" width="100%">
+<center>
+<table class="navbar">
+  <tbody>
+    <tr>
+      <td><a href="../../index.html">HOME</a></td>
+      <td><a href="../../Personal/personal.html">PERSONAL</a></td>
+      <td><a href="../../Projects/projects.html">PROJECTS</a></td>
+      <td>LINKS</td>
+      <td><a href="mailto:eziogale@libero.it">E-MAIL</a></td>
+    </tr>
+  </tbody>
+</table>
+</center>
+<hr align="center" width="100%">
+<!-- // *** Barra di navigazione - fine *** // -->
+
+<p class="Section">
+ Closed form solution for direct and inverse kinematics of a delta robot
+</p>
+
+
+
+<p class="Input">
+ <img src="HTMLFiles/delta4src_1.gif" alt="delta4src_1.gif" width="370" height="536" style="vertical-align:middle" />
+</p>
+
+<p class="Text">
+ The task of the direct kinematics is to calculate the position of the end effector from the position of the joints.<br />The joints positions identifies the triad of points of the space (A, B, C), which is the base of a tetrahedron whose unknown vertex is the position of the end effector D.<br />The projection of&nbsp;&nbsp;D on the plane ABC is H. <br />H is found to be the center of the circle which circumscribes the triangle ABC.
+</p>
+
+
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'
+    mathematica:form='TraditionalForm'
+    xmlns:mathematica='http://www.wolfram.com/XML/'>
+ <mrow>
+  <mi>H</mi>
+  <mo>=</mo>
+  <mrow>
+   <mfrac>
+    <mrow>
+     <mrow>
+      <mo>(</mo>
+      <mrow>
+       <mrow>
+        <mrow>
+         <mo>(</mo>
+         <mrow>
+          <mi>B</mi>
+          <mo>-</mo>
+          <mi>C</mi>
+         </mrow>
+         <mo>)</mo>
+        </mrow>
+        <mtext> </mtext>
+        <msup>
+         <mrow>
+          <mo>&#x2016;</mo>
+          <mrow>
+           <mi>A</mi>
+           <mo>-</mo>
+           <mi>C</mi>
+          </mrow>
+          <mo>&#x2016;</mo>
+         </mrow>
+         <mn>2</mn>
+        </msup>
+       </mrow>
+       <mo>-</mo>
+       <mrow>
+        <mrow>
+         <mo>(</mo>
+         <mrow>
+          <mi>A</mi>
+          <mo>-</mo>
+          <mi>C</mi>
+         </mrow>
+         <mo>)</mo>
+        </mrow>
+        <mtext> </mtext>
+        <msup>
+         <mrow>
+          <mo>&#x2016;</mo>
+          <mrow>
+           <mi>B</mi>
+           <mo>-</mo>
+           <mi>C</mi>
+          </mrow>
+          <mo>&#x2016;</mo>
+         </mrow>
+         <mn>2</mn>
+        </msup>
+       </mrow>
+      </mrow>
+      <mo>)</mo>
+     </mrow>
+     <mo>&Cross;</mo>
+     <mrow>
+      <mo>(</mo>
+      <mrow>
+       <mrow>
+        <mo>(</mo>
+        <mrow>
+         <mi>A</mi>
+         <mo>-</mo>
+         <mi>C</mi>
+        </mrow>
+        <mo>)</mo>
+       </mrow>
+       <mo>&Cross;</mo>
+       <mrow>
+        <mo>(</mo>
+        <mrow>
+         <mi>B</mi>
+         <mo>-</mo>
+         <mi>C</mi>
+        </mrow>
+        <mo>)</mo>
+       </mrow>
+      </mrow>
+      <mo>)</mo>
+     </mrow>
+    </mrow>
+    <mrow>
+     <mn>2</mn>
+     <mtext> </mtext>
+     <msup>
+      <mrow>
+       <mo>&#x2016;</mo>
+       <mrow>
+        <mrow>
+         <mo>(</mo>
+         <mrow>
+          <mi>A</mi>
+          <mo>-</mo>
+          <mi>C</mi>
+         </mrow>
+         <mo>)</mo>
+        </mrow>
+        <mo>&Cross;</mo>
+        <mrow>
+         <mo>(</mo>
+         <mrow>
+          <mi>B</mi>
+          <mo>-</mo>
+          <mi>C</mi>
+         </mrow>
+         <mo>)</mo>
+        </mrow>
+       </mrow>
+       <mo>&#x2016;</mo>
+      </mrow>
+      <mn>2</mn>
+     </msup>
+    </mrow>
+   </mfrac>
+   <mo>+</mo>
+   <mi>C</mi>
+  </mrow>
+ </mrow>
+</math>
+</p>
+
+<p class="Text">
+ The height of tetrahedron h is easily found by the Pythagorean theorem.
+</p>
+
+
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'
+    mathematica:form='TraditionalForm'
+    xmlns:mathematica='http://www.wolfram.com/XML/'>
+ <mrow>
+  <mi>h</mi>
+  <mo>=</mo>
+  <msqrt>
+   <mrow>
+    <msubsup>
+     <mi>l</mi>
+     <mn>2</mn>
+     <mn>2</mn>
+    </msubsup>
+    <mo>-</mo>
+    <msup>
+     <mrow>
+      <mo>&#x2016;</mo>
+      <mrow>
+       <mi>A</mi>
+       <mo>-</mo>
+       <mi>H</mi>
+      </mrow>
+      <mo>&#x2016;</mo>
+     </mrow>
+     <mn>2</mn>
+    </msup>
+   </mrow>
+  </msqrt>
+ </mrow>
+</math>
+</p>
+
+<p class="Text">
+ where <span><span><math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <msub>
+  <mi>l</mi>
+  <mn>2</mn>
+ </msub>
+</math></span></span> is the length of the lower arms.
+</p>
+
+
+
+<p class="Text">
+ The vector orthogonal to the plane ABC, starting from H and length h ends in D.
+</p>
+
+
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'
+    mathematica:form='TraditionalForm'
+    xmlns:mathematica='http://www.wolfram.com/XML/'>
+ <mrow>
+  <mi>D</mi>
+  <mo>=</mo>
+  <mrow>
+   <mfrac>
+    <mrow>
+     <mi>h</mi>
+     <mo>&InvisibleTimes;</mo>
+     <mrow>
+      <mrow>
+       <mo>(</mo>
+       <mrow>
+        <mi>C</mi>
+        <mo>-</mo>
+        <mi>A</mi>
+       </mrow>
+       <mo>)</mo>
+      </mrow>
+      <mo>&Cross;</mo>
+      <mrow>
+       <mo>(</mo>
+       <mrow>
+        <mi>B</mi>
+        <mo>-</mo>
+        <mi>A</mi>
+       </mrow>
+       <mo>)</mo>
+      </mrow>
+     </mrow>
+    </mrow>
+    <mrow>
+     <mo>&#x2016;</mo>
+     <mrow>
+      <mrow>
+       <mo>(</mo>
+       <mrow>
+        <mi>C</mi>
+        <mo>-</mo>
+        <mi>A</mi>
+       </mrow>
+       <mo>)</mo>
+      </mrow>
+      <mo>&Cross;</mo>
+      <mrow>
+       <mo>(</mo>
+       <mrow>
+        <mi>B</mi>
+        <mo>-</mo>
+        <mi>A</mi>
+       </mrow>
+       <mo>)</mo>
+      </mrow>
+     </mrow>
+     <mo>&#x2016;</mo>
+    </mrow>
+   </mfrac>
+   <mo>+</mo>
+   <mi>H</mi>
+  </mrow>
+ </mrow>
+</math>
+</p>
+
+
+
+
+
+<!-- // *** Barra di navigazione - inizio *** // -->
+<hr align="center" width="100%">
+<center>
+<table class="navbar">
+  <tbody>
+    <tr>
+      <td><a href="../../index.html">HOME</a></td>
+      <td><a href="../../Personal/personal.html">PERSONAL</a></td>
+      <td><a href="../../Projects/projects.html">PROJECTS</a></td>
+      <td>LINKS</td>
+      <td><a href="mailto:eziogale@libero.it">E-MAIL</a></td>
+    </tr>
+  </tbody>
+</table>
+</center>
+<hr align="center" width="100%">
+<!-- // *** Barra di navigazione - fine *** // -->
+</body>
+
+</html>
