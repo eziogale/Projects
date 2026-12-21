@@ -1,0 +1,1342 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="HTMLFiles/pmathml.xsl"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1 plus MathML 2.0//EN"
+        "HTMLFiles/xhtml-math11-f.dtd">
+
+
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+ <title>
+  BilanciaMezzaLuna2
+ </title>
+ <link href="HTMLFiles/BilanciaMezzaLuna2.css" rel="stylesheet" type="text/css" />
+ <link href="../../css/common.css" rel="stylesheet" type="text/css">
+</head>
+
+<body style="background-color: rgb(255, 255, 255);">
+<!-- // *** Barra di navigazione - inizio *** // -->
+<hr align="center" width="100%">
+<center>
+<table class="navbar">
+  <tbody>
+    <tr>
+      <td><a href="../../index.html">HOME</a></td>
+      <td><a href="../../Personal/personal.html">PERSONAL</a></td>
+      <td><a href="../../Projects/projects.html">PROJECTS</a></td>
+      <td>LINKS</td>
+      <td><a href="mailto:eziogale@libero.it">E-MAIL</a></td>
+    </tr>
+  </tbody>
+</table>
+</center>
+<hr align="center" width="100%">
+<!-- // *** Barra di navigazione - fine *** // -->
+
+<p class="Title">
+ Bilancia a mezza luna lineare
+</p>
+
+
+<p class="Output">
+ <img src='HTMLFiles/gr2.gif' alt='"gr2.gif"' width='360' height='420' style='vertical-align:middle' />
+</p>
+
+<p class="Text">
+ La bilancia &egrave; costituita da un corpo rigido libero di ruotare nel piano verticale. Una corda scorre senza strisciare attorno al corpo rigido opportunamente sagomato. All'estremo sinistro della corda &egrave; applicata la massa m da misurare, mentre all'estremit&agrave; destra vi &egrave; una massa al solo scopo di equilibrare la tara. Quando m &egrave; pari a zero il corpo rigido si porta nella posizione verticale, infatti questa configurazione minimizza la quota del baricentro. Sia d[&alpha;] la distanza che corre tra la corda e il centro di rotazione e &alpha; l'angolo che l'asta compie per effetto della rotazione,&nbsp;&nbsp;con lo zero in posizione basa angoli crescenti in senso antiorario.<br />Si vogliono determinare:
+</p>
+
+
+
+<p class="Text">
+ la funzione d[&alpha;] tale che garantisce la proporzionailt&agrave; tra m e &alpha;,
+</p>
+
+
+
+<p class="Text">
+ la forma del corpo rigido su cui scorre la corda.
+</p>
+
+
+
+<p class="Input">
+ <img src="HTMLFiles/BilanciaMezzaLuna2_2.gif" alt="BilanciaMezzaLuna2_2.gif" width="120" height="40" style="vertical-align:middle" />
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mi>&alpha;</mi>
+  <mo>&Equal;</mo>
+  <mrow>
+   <mi>k</mi>
+   <mo>&InvisibleTimes;</mo>
+   <mi>m</mi>
+  </mrow>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mrow>
+   <mi>Kg</mi>
+   <mo>&InvisibleTimes;</mo>
+   <mrow>
+    <mi>Sin</mi>
+    <mo>[</mo>
+    <mi>&alpha;</mi>
+    <mo>]</mo>
+   </mrow>
+  </mrow>
+  <mo>&Equal;</mo>
+  <mrow>
+   <mi>d</mi>
+   <mo>&InvisibleTimes;</mo>
+   <mi>m</mi>
+  </mrow>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mi>d</mi>
+  <mo>&Equal;</mo>
+  <mfrac>
+   <mrow>
+    <mi>Sin</mi>
+    <mo>[</mo>
+    <mi>&alpha;</mi>
+    <mo>]</mo>
+   </mrow>
+   <mi>m</mi>
+  </mfrac>
+ </mrow>
+</math>
+</p>
+
+<p class="Text">
+ Imponendo la proporzionalit&agrave; tra &alpha; e m, non &egrave; riduttivo imporre m=&alpha;.<br />Si ha allora che la funzione cercata &egrave;:
+</p>
+
+
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mrow>
+   <mi>d</mi>
+   <mo>=</mo>
+   <mfrac>
+    <mrow>
+     <mi>Sin</mi>
+     <mo>[</mo>
+     <mi>&alpha;</mi>
+     <mo>]</mo>
+    </mrow>
+    <mi>&alpha;</mi>
+   </mfrac>
+  </mrow>
+  <mo>;</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mi>Plot</mi>
+  <mo>[</mo>
+  <mrow>
+   <mi>d</mi>
+   <mo>,</mo>
+   <mtext> </mtext>
+   <mrow>
+    <mo>{</mo>
+    <mrow>
+     <mi>&alpha;</mi>
+     <mo>,</mo>
+     <mtext> </mtext>
+     <mn>0</mn>
+     <mtext> </mtext>
+     <mo>,</mo>
+     <mrow>
+      <mi>Pi</mi>
+      <mo>/</mo>
+      <mn>2</mn>
+     </mrow>
+    </mrow>
+    <mo>}</mo>
+   </mrow>
+  </mrow>
+  <mo>]</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <img src="HTMLFiles/BilanciaMezzaLuna2_3.gif" alt="BilanciaMezzaLuna2_3.gif" width="270" height="165" style="vertical-align:middle" />
+</p>
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mi>PolarPlot</mi>
+  <mo>[</mo>
+  <mrow>
+   <mi>d</mi>
+   <mo>,</mo>
+   <mtext> </mtext>
+   <mrow>
+    <mo>{</mo>
+    <mrow>
+     <mi>&alpha;</mi>
+     <mo>,</mo>
+     <mtext> </mtext>
+     <mn>0</mn>
+     <mtext> </mtext>
+     <mo>,</mo>
+     <mrow>
+      <mi>Pi</mi>
+      <mo>/</mo>
+      <mn>2</mn>
+     </mrow>
+    </mrow>
+    <mo>}</mo>
+   </mrow>
+  </mrow>
+  <mo>]</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <img src="HTMLFiles/BilanciaMezzaLuna2_4.gif" alt="BilanciaMezzaLuna2_4.gif" width="270" height="197" style="vertical-align:middle" />
+</p>
+
+<p class="Text">
+ Per sagomare la forma del corpo bisogna imporre che una corda verticale ad esso tangente disti la distanza d dal centro di rotazione.<br />Segue la rappresentare il fascio di rette che descrive la posizione della corda al variare di &alpha;.
+</p>
+
+
+
+<p class="Input">
+ <img src="HTMLFiles/BilanciaMezzaLuna2_5.gif" alt="BilanciaMezzaLuna2_5.gif" width="225" height="26" style="vertical-align:middle" />
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mfrac>
+   <msup>
+    <mrow>
+     <mi>Sin</mi>
+     <mo>[</mo>
+     <mi>&alpha;</mi>
+     <mo>]</mo>
+    </mrow>
+    <mn>2</mn>
+   </msup>
+   <mi>&alpha;</mi>
+  </mfrac>
+  <mo>-</mo>
+  <mrow>
+   <mrow>
+    <mi>Cot</mi>
+    <mo>[</mo>
+    <mi>&alpha;</mi>
+    <mo>]</mo>
+   </mrow>
+   <mo>&InvisibleTimes;</mo>
+   <mrow>
+    <mo>(</mo>
+    <mrow>
+     <mi>x</mi>
+     <mo>-</mo>
+     <mfrac>
+      <mrow>
+       <mrow>
+        <mi>Cos</mi>
+        <mo>[</mo>
+        <mi>&alpha;</mi>
+        <mo>]</mo>
+       </mrow>
+       <mo>&InvisibleTimes;</mo>
+       <mrow>
+        <mi>Sin</mi>
+        <mo>[</mo>
+        <mi>&alpha;</mi>
+        <mo>]</mo>
+       </mrow>
+      </mrow>
+      <mi>&alpha;</mi>
+     </mfrac>
+    </mrow>
+    <mo>)</mo>
+   </mrow>
+  </mrow>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mfrac>
+   <mn>1</mn>
+   <mi>&alpha;</mi>
+  </mfrac>
+  <mo>-</mo>
+  <mrow>
+   <mi>x</mi>
+   <mo>&InvisibleTimes;</mo>
+   <mrow>
+    <mi>Cot</mi>
+    <mo>[</mo>
+    <mi>&alpha;</mi>
+    <mo>]</mo>
+   </mrow>
+  </mrow>
+ </mrow>
+</math>
+</p>
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mrow>
+   <mi>x</mi>
+   <mo>/.</mo>
+   <mrow>
+    <mi>Solve</mi>
+    <mo>[</mo>
+    <mrow>
+     <mrow>
+      <mrow>
+       <mi>D</mi>
+       <mo>[</mo>
+       <mrow>
+        <mrow>
+         <mfrac>
+          <mn>1</mn>
+          <mi>&alpha;</mi>
+         </mfrac>
+         <mo>-</mo>
+         <mrow>
+          <mi>x</mi>
+          <mo>&InvisibleTimes;</mo>
+          <mrow>
+           <mi>Cot</mi>
+           <mo>[</mo>
+           <mi>&alpha;</mi>
+           <mo>]</mo>
+          </mrow>
+         </mrow>
+        </mrow>
+        <mo>,</mo>
+        <mtext> </mtext>
+        <mi>&alpha;</mi>
+       </mrow>
+       <mo>]</mo>
+      </mrow>
+      <mo>&Equal;</mo>
+      <mn>0</mn>
+     </mrow>
+     <mo>,</mo>
+     <mtext> </mtext>
+     <mi>x</mi>
+    </mrow>
+    <mo>]</mo>
+   </mrow>
+  </mrow>
+  <mo>//</mo>
+  <mi>First</mi>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mfrac>
+  <msup>
+   <mrow>
+    <mi>Sin</mi>
+    <mo>[</mo>
+    <mi>&alpha;</mi>
+    <mo>]</mo>
+   </mrow>
+   <mn>2</mn>
+  </msup>
+  <msup>
+   <mi>&alpha;</mi>
+   <mn>2</mn>
+  </msup>
+ </mfrac>
+</math>
+</p>
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mrow>
+   <mfrac>
+    <mn>1</mn>
+    <mi>&alpha;</mi>
+   </mfrac>
+   <mo>-</mo>
+   <mrow>
+    <mi>x</mi>
+    <mo>&InvisibleTimes;</mo>
+    <mrow>
+     <mi>Cot</mi>
+     <mo>[</mo>
+     <mi>&alpha;</mi>
+     <mo>]</mo>
+    </mrow>
+   </mrow>
+  </mrow>
+  <mo>/.</mo>
+  <mtext>&ZeroWidthSpace;</mtext>
+  <mrow>
+   <mi>x</mi>
+   <mo>&rightarrow;</mo>
+   <mfrac>
+    <msup>
+     <mrow>
+      <mi>Sin</mi>
+      <mo>[</mo>
+      <mi>&alpha;</mi>
+      <mo>]</mo>
+     </mrow>
+     <mn>2</mn>
+    </msup>
+    <msup>
+     <mi>&alpha;</mi>
+     <mn>2</mn>
+    </msup>
+   </mfrac>
+  </mrow>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mfrac>
+   <mn>1</mn>
+   <mi>&alpha;</mi>
+  </mfrac>
+  <mo>-</mo>
+  <mfrac>
+   <mrow>
+    <mrow>
+     <mi>Cos</mi>
+     <mo>[</mo>
+     <mi>&alpha;</mi>
+     <mo>]</mo>
+    </mrow>
+    <mo>&InvisibleTimes;</mo>
+    <mrow>
+     <mi>Sin</mi>
+     <mo>[</mo>
+     <mi>&alpha;</mi>
+     <mo>]</mo>
+    </mrow>
+   </mrow>
+   <msup>
+    <mi>&alpha;</mi>
+    <mn>2</mn>
+   </msup>
+  </mfrac>
+ </mrow>
+</math>
+</p>
+
+<p class="Text">
+ La forma della guida &egrave; rappresentabile in forma analitica dall'espressione parametrica:
+</p>
+
+
+
+<p class="Input">
+ <img src="HTMLFiles/BilanciaMezzaLuna2_6.gif" alt="BilanciaMezzaLuna2_6.gif" width="198" height="70" style="vertical-align:middle" />
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mo>{</mo>
+  <mrow>
+   <mfrac>
+    <msup>
+     <mrow>
+      <mi>Sin</mi>
+      <mo>[</mo>
+      <mi>&alpha;</mi>
+      <mo>]</mo>
+     </mrow>
+     <mn>2</mn>
+    </msup>
+    <msup>
+     <mi>&alpha;</mi>
+     <mn>2</mn>
+    </msup>
+   </mfrac>
+   <mo>,</mo>
+   <mrow>
+    <mfrac>
+     <mn>1</mn>
+     <mi>&alpha;</mi>
+    </mfrac>
+    <mo>-</mo>
+    <mfrac>
+     <mrow>
+      <mrow>
+       <mi>Cos</mi>
+       <mo>[</mo>
+       <mi>&alpha;</mi>
+       <mo>]</mo>
+      </mrow>
+      <mo>&InvisibleTimes;</mo>
+      <mrow>
+       <mi>Sin</mi>
+       <mo>[</mo>
+       <mi>&alpha;</mi>
+       <mo>]</mo>
+      </mrow>
+     </mrow>
+     <msup>
+      <mi>&alpha;</mi>
+      <mn>2</mn>
+     </msup>
+    </mfrac>
+   </mrow>
+  </mrow>
+  <mo>}</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mo>{</mo>
+  <mrow>
+   <mfrac>
+    <mn>4</mn>
+    <msup>
+     <mi>&pi;</mi>
+     <mn>2</mn>
+    </msup>
+   </mfrac>
+   <mo>,</mo>
+   <mfrac>
+    <mn>2</mn>
+    <mi>&pi;</mi>
+   </mfrac>
+  </mrow>
+  <mo>}</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mo>{</mo>
+  <mrow>
+   <mn>0.4052847345693511</mn>
+   <mo>,</mo>
+   <mn>0.6366197723675814</mn>
+  </mrow>
+  <mo>}</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Input">
+ <img src="HTMLFiles/BilanciaMezzaLuna2_7.gif" alt="BilanciaMezzaLuna2_7.gif" width="476" height="51" style="vertical-align:middle" />
+</p>
+
+<p class="Output">
+ <img src="HTMLFiles/BilanciaMezzaLuna2_8.gif" alt="BilanciaMezzaLuna2_8.gif" width="270" height="166" style="vertical-align:middle" />
+</p>
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mi>Plot</mi>
+  <mo>[</mo>
+  <mrow>
+   <mrow>
+    <mi>Norm</mi>
+    <mo>[</mo>
+    <mi>curva</mi>
+    <mo>]</mo>
+   </mrow>
+   <mo>,</mo>
+   <mtext> </mtext>
+   <mrow>
+    <mo>{</mo>
+    <mrow>
+     <mi>&alpha;</mi>
+     <mo>,</mo>
+     <mtext> </mtext>
+     <mn>0</mn>
+     <mo>,</mo>
+     <mtext> </mtext>
+     <mrow>
+      <mi>Pi</mi>
+      <mo>/</mo>
+      <mn>2</mn>
+     </mrow>
+    </mrow>
+    <mo>}</mo>
+   </mrow>
+  </mrow>
+  <mo>]</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <img src="HTMLFiles/BilanciaMezzaLuna2_9.gif" alt="BilanciaMezzaLuna2_9.gif" width="270" height="163" style="vertical-align:middle" />
+</p>
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mi>ParametricPlot</mi>
+  <mo>[</mo>
+  <mrow>
+   <mi>curva</mi>
+   <mo>,</mo>
+   <mrow>
+    <mo>{</mo>
+    <mrow>
+     <mi>&alpha;</mi>
+     <mo>,</mo>
+     <mn>0.01</mn>
+     <mo>,</mo>
+     <mrow>
+      <mi>&pi;</mi>
+      <mo>/</mo>
+      <mn>2</mn>
+     </mrow>
+    </mrow>
+    <mo>}</mo>
+   </mrow>
+   <mo>,</mo>
+   <mtext> </mtext>
+   <mrow>
+    <mi>AxesOrigin</mi>
+    <mo>&rightarrow;</mo>
+    <mrow>
+     <mo>{</mo>
+     <mrow>
+      <mn>0</mn>
+      <mo>,</mo>
+      <mn>0</mn>
+     </mrow>
+     <mo>}</mo>
+    </mrow>
+   </mrow>
+  </mrow>
+  <mo>]</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <img src="HTMLFiles/BilanciaMezzaLuna2_10.gif" alt="BilanciaMezzaLuna2_10.gif" width="270" height="174" style="vertical-align:middle" />
+</p>
+
+<p class="Text">
+ Segue il calcolo dell'integrale curvilineo utile a misurare quanta corda viene svolta al variare di &alpha;.
+</p>
+
+
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mrow>
+   <mi>NormReal</mi>
+   <mo>[</mo>
+   <mi>x_</mi>
+   <mo>]</mo>
+  </mrow>
+  <mo>:=</mo>
+  <mrow>
+   <mi>Simplify</mi>
+   <mo>[</mo>
+   <mrow>
+    <mrow>
+     <mi>Norm</mi>
+     <mo>[</mo>
+     <mi>x</mi>
+     <mo>]</mo>
+    </mrow>
+    <mo>,</mo>
+    <mrow>
+     <mi>Element</mi>
+     <mo>[</mo>
+     <mrow>
+      <mi>x</mi>
+      <mo>,</mo>
+      <mi>Reals</mi>
+     </mrow>
+     <mo>]</mo>
+    </mrow>
+   </mrow>
+   <mo>]</mo>
+  </mrow>
+ </mrow>
+</math>
+</p>
+
+<p class="Input">
+ <img src="HTMLFiles/BilanciaMezzaLuna2_11.gif" alt="BilanciaMezzaLuna2_11.gif" width="118" height="81" style="vertical-align:middle" />
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mn>2</mn>
+  <mo>&InvisibleTimes;</mo>
+  <msqrt>
+   <mfrac>
+    <msup>
+     <mrow>
+      <mo>(</mo>
+      <mrow>
+       <mrow>
+        <mrow>
+         <mo>-</mo>
+         <mi>&alpha;</mi>
+        </mrow>
+        <mo>&InvisibleTimes;</mo>
+        <mrow>
+         <mi>Cos</mi>
+         <mo>[</mo>
+         <mi>&alpha;</mi>
+         <mo>]</mo>
+        </mrow>
+       </mrow>
+       <mo>+</mo>
+       <mrow>
+        <mi>Sin</mi>
+        <mo>[</mo>
+        <mi>&alpha;</mi>
+        <mo>]</mo>
+       </mrow>
+      </mrow>
+      <mo>)</mo>
+     </mrow>
+     <mn>2</mn>
+    </msup>
+    <msup>
+     <mi>&alpha;</mi>
+     <mn>6</mn>
+    </msup>
+   </mfrac>
+  </msqrt>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mo>-</mo>
+  <mfrac>
+   <mrow>
+    <mi>&alpha;</mi>
+    <mo>&InvisibleTimes;</mo>
+    <msqrt>
+     <mfrac>
+      <msup>
+       <mrow>
+        <mo>(</mo>
+        <mrow>
+         <mrow>
+          <mrow>
+           <mo>-</mo>
+           <mi>&alpha;</mi>
+          </mrow>
+          <mo>&InvisibleTimes;</mo>
+          <mrow>
+           <mi>Cos</mi>
+           <mo>[</mo>
+           <mi>&alpha;</mi>
+           <mo>]</mo>
+          </mrow>
+         </mrow>
+         <mo>+</mo>
+         <mrow>
+          <mi>Sin</mi>
+          <mo>[</mo>
+          <mi>&alpha;</mi>
+          <mo>]</mo>
+         </mrow>
+        </mrow>
+        <mo>)</mo>
+       </mrow>
+       <mn>2</mn>
+      </msup>
+      <msup>
+       <mi>&alpha;</mi>
+       <mn>6</mn>
+      </msup>
+     </mfrac>
+    </msqrt>
+    <mo>&InvisibleTimes;</mo>
+    <mrow>
+     <mo>(</mo>
+     <mrow>
+      <mrow>
+       <mi>&alpha;</mi>
+       <mo>&InvisibleTimes;</mo>
+       <mrow>
+        <mi>Cos</mi>
+        <mo>[</mo>
+        <mi>&alpha;</mi>
+        <mo>]</mo>
+       </mrow>
+      </mrow>
+      <mo>-</mo>
+      <mrow>
+       <mi>Sin</mi>
+       <mo>[</mo>
+       <mi>&alpha;</mi>
+       <mo>]</mo>
+      </mrow>
+      <mo>+</mo>
+      <mrow>
+       <msup>
+        <mi>&alpha;</mi>
+        <mn>2</mn>
+       </msup>
+       <mo>&InvisibleTimes;</mo>
+       <mrow>
+        <mi>SinIntegral</mi>
+        <mo>[</mo>
+        <mi>&alpha;</mi>
+        <mo>]</mo>
+       </mrow>
+      </mrow>
+     </mrow>
+     <mo>)</mo>
+    </mrow>
+   </mrow>
+   <mrow>
+    <mrow>
+     <mi>&alpha;</mi>
+     <mo>&InvisibleTimes;</mo>
+     <mrow>
+      <mi>Cos</mi>
+      <mo>[</mo>
+      <mi>&alpha;</mi>
+      <mo>]</mo>
+     </mrow>
+    </mrow>
+    <mo>-</mo>
+    <mrow>
+     <mi>Sin</mi>
+     <mo>[</mo>
+     <mi>&alpha;</mi>
+     <mo>]</mo>
+    </mrow>
+   </mrow>
+  </mfrac>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <img src="HTMLFiles/BilanciaMezzaLuna2_12.gif" alt="BilanciaMezzaLuna2_12.gif" width="270" height="165" style="vertical-align:middle" />
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mn>0.9654774335851374</mn>
+</math>
+</p>
+
+<p class="Text">
+ La rappresentazione del corpo rigido:
+</p>
+
+
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mrow>
+   <mi>rot</mi>
+   <mo>=</mo>
+   <mrow>
+    <mi>Show</mi>
+    <mo>[</mo>
+    <mrow>
+     <mo>{</mo>
+     <mrow>
+      <mrow>
+       <mi>Graphics</mi>
+       <mo>[</mo>
+       <mrow>
+        <mo>{</mo>
+        <mrow>
+         <mi>Thick</mi>
+         <mo>,</mo>
+         <mrow>
+          <mi>Arrow</mi>
+          <mo>[</mo>
+          <mrow>
+           <mo>{</mo>
+           <mrow>
+            <mrow>
+             <mo>{</mo>
+             <mrow>
+              <mrow>
+               <mo>-</mo>
+               <mn>1.5</mn>
+              </mrow>
+              <mo>,</mo>
+              <mn>0</mn>
+             </mrow>
+             <mo>}</mo>
+            </mrow>
+            <mo>,</mo>
+            <mrow>
+             <mo>{</mo>
+             <mrow>
+              <mn>3</mn>
+              <mo>,</mo>
+              <mn>0</mn>
+             </mrow>
+             <mo>}</mo>
+            </mrow>
+           </mrow>
+           <mo>}</mo>
+          </mrow>
+          <mo>]</mo>
+         </mrow>
+         <mo>,</mo>
+         <mtext>&#62371;</mtext>
+         <mrow>
+          <mi>Polygon</mi>
+          <mo>[</mo>
+          <mrow>
+           <mrow>
+            <mrow>
+             <mrow>
+              <mo>{</mo>
+              <mrow>
+               <mn>1.7</mn>
+               <mo>,</mo>
+               <mtext> </mtext>
+               <mrow>
+                <mo>-</mo>
+                <mtext>.10</mtext>
+               </mrow>
+              </mrow>
+              <mo>}</mo>
+             </mrow>
+             <mo>+</mo>
+             <mrow>
+              <mrow>
+               <mo>{</mo>
+               <mrow>
+                <mtext>.35</mtext>
+                <mo>,</mo>
+                <mtext>.2</mtext>
+               </mrow>
+               <mo>}</mo>
+              </mrow>
+              <mo>&InvisibleTimes;</mo>
+              <mi>#</mi>
+             </mrow>
+            </mrow>
+            <mo>&amp;</mo>
+           </mrow>
+           <mo>/@</mo>
+           <mrow>
+            <mo>{</mo>
+            <mrow>
+             <mrow>
+              <mo>{</mo>
+              <mrow>
+               <mn>0</mn>
+               <mo>,</mo>
+               <mn>1</mn>
+              </mrow>
+              <mo>}</mo>
+             </mrow>
+             <mo>,</mo>
+             <mrow>
+              <mo>{</mo>
+              <mrow>
+               <mn>1</mn>
+               <mo>,</mo>
+               <mn>1</mn>
+              </mrow>
+              <mo>}</mo>
+             </mrow>
+             <mo>,</mo>
+             <mrow>
+              <mo>{</mo>
+              <mrow>
+               <mn>1</mn>
+               <mo>,</mo>
+               <mn>0</mn>
+              </mrow>
+              <mo>}</mo>
+             </mrow>
+             <mo>,</mo>
+             <mrow>
+              <mo>{</mo>
+              <mrow>
+               <mn>0</mn>
+               <mo>,</mo>
+               <mn>0</mn>
+              </mrow>
+              <mo>}</mo>
+             </mrow>
+            </mrow>
+            <mo>}</mo>
+           </mrow>
+          </mrow>
+          <mo>]</mo>
+         </mrow>
+         <mo>,</mo>
+         <mtext>&#62371;</mtext>
+         <mrow>
+          <mi>Polygon</mi>
+          <mo>[</mo>
+          <mrow>
+           <mrow>
+            <mrow>
+             <mrow>
+              <mo>{</mo>
+              <mrow>
+               <mrow>
+                <mo>-</mo>
+                <mn>1.4</mn>
+               </mrow>
+               <mo>,</mo>
+               <mtext> </mtext>
+               <mrow>
+                <mo>-</mo>
+                <mtext>.10</mtext>
+               </mrow>
+              </mrow>
+              <mo>}</mo>
+             </mrow>
+             <mo>+</mo>
+             <mrow>
+              <mrow>
+               <mo>{</mo>
+               <mrow>
+                <mtext>.35</mtext>
+                <mo>,</mo>
+                <mtext>.2</mtext>
+               </mrow>
+               <mo>}</mo>
+              </mrow>
+              <mo>&InvisibleTimes;</mo>
+              <mi>#</mi>
+             </mrow>
+            </mrow>
+            <mo>&amp;</mo>
+           </mrow>
+           <mo>/@</mo>
+           <mrow>
+            <mo>{</mo>
+            <mrow>
+             <mrow>
+              <mo>{</mo>
+              <mrow>
+               <mn>0</mn>
+               <mo>,</mo>
+               <mn>1</mn>
+              </mrow>
+              <mo>}</mo>
+             </mrow>
+             <mo>,</mo>
+             <mrow>
+              <mo>{</mo>
+              <mrow>
+               <mn>1</mn>
+               <mo>,</mo>
+               <mn>1</mn>
+              </mrow>
+              <mo>}</mo>
+             </mrow>
+             <mo>,</mo>
+             <mrow>
+              <mo>{</mo>
+              <mrow>
+               <mn>1</mn>
+               <mo>,</mo>
+               <mn>0</mn>
+              </mrow>
+              <mo>}</mo>
+             </mrow>
+             <mo>,</mo>
+             <mrow>
+              <mo>{</mo>
+              <mrow>
+               <mn>0</mn>
+               <mo>,</mo>
+               <mn>0</mn>
+              </mrow>
+              <mo>}</mo>
+             </mrow>
+            </mrow>
+            <mo>}</mo>
+           </mrow>
+          </mrow>
+          <mo>]</mo>
+         </mrow>
+        </mrow>
+        <mtext>&#62371;</mtext>
+        <mo>}</mo>
+       </mrow>
+       <mo>]</mo>
+      </mrow>
+      <mo>,</mo>
+      <mrow>
+       <mi>ParametricPlot</mi>
+       <mo>[</mo>
+       <mrow>
+        <mrow>
+         <mo>{</mo>
+         <mrow>
+          <mrow>
+           <mi>If</mi>
+           <mo>[</mo>
+           <mrow>
+            <mrow>
+             <mi>&alpha;</mi>
+             <mo>&leq;</mo>
+             <mfrac>
+              <mi>&pi;</mi>
+              <mn>2</mn>
+             </mfrac>
+            </mrow>
+            <mo>,</mo>
+            <mi>curva</mi>
+            <mo>,</mo>
+            <mrow>
+             <mo>{</mo>
+             <mrow>
+              <mrow>
+               <mrow>
+                <mo>-</mo>
+                <mi>&alpha;</mi>
+               </mrow>
+               <mo>+</mo>
+               <mfrac>
+                <mn>4</mn>
+                <msup>
+                 <mi>&pi;</mi>
+                 <mn>2</mn>
+                </msup>
+               </mfrac>
+               <mo>+</mo>
+               <mfrac>
+                <mi>&pi;</mi>
+                <mn>2</mn>
+               </mfrac>
+              </mrow>
+              <mo>,</mo>
+              <mfrac>
+               <mn>2</mn>
+               <mi>&pi;</mi>
+              </mfrac>
+             </mrow>
+             <mo>}</mo>
+            </mrow>
+           </mrow>
+           <mo>]</mo>
+          </mrow>
+          <mo>,</mo>
+          <mrow>
+           <mo>-</mo>
+           <mrow>
+            <mi>If</mi>
+            <mo>[</mo>
+            <mrow>
+             <mrow>
+              <mi>&alpha;</mi>
+              <mo>&leq;</mo>
+              <mfrac>
+               <mi>&pi;</mi>
+               <mn>2</mn>
+              </mfrac>
+             </mrow>
+             <mo>,</mo>
+             <mi>curva</mi>
+             <mo>,</mo>
+             <mrow>
+              <mo>{</mo>
+              <mrow>
+               <mrow>
+                <mrow>
+                 <mo>-</mo>
+                 <mi>&alpha;</mi>
+                </mrow>
+                <mo>+</mo>
+                <mfrac>
+                 <mn>4</mn>
+                 <msup>
+                  <mi>&pi;</mi>
+                  <mn>2</mn>
+                 </msup>
+                </mfrac>
+                <mo>+</mo>
+                <mfrac>
+                 <mi>&pi;</mi>
+                 <mn>2</mn>
+                </mfrac>
+               </mrow>
+               <mo>,</mo>
+               <mfrac>
+                <mn>2</mn>
+                <mi>&pi;</mi>
+               </mfrac>
+              </mrow>
+              <mo>}</mo>
+             </mrow>
+            </mrow>
+            <mo>]</mo>
+           </mrow>
+          </mrow>
+         </mrow>
+         <mo>}</mo>
+        </mrow>
+        <mo>,</mo>
+        <mrow>
+         <mo>{</mo>
+         <mrow>
+          <mi>&alpha;</mi>
+          <mo>,</mo>
+          <mrow>
+           <mo>-</mo>
+           <mfrac>
+            <mi>&pi;</mi>
+            <mn>2</mn>
+           </mfrac>
+          </mrow>
+          <mo>,</mo>
+          <mrow>
+           <mfrac>
+            <mi>&pi;</mi>
+            <mn>2</mn>
+           </mfrac>
+           <mo>+</mo>
+           <mfrac>
+            <mrow>
+             <mn>2</mn>
+             <mo>&InvisibleTimes;</mo>
+             <mn>4</mn>
+            </mrow>
+            <msup>
+             <mi>&pi;</mi>
+             <mn>2</mn>
+            </msup>
+           </mfrac>
+          </mrow>
+         </mrow>
+         <mo>}</mo>
+        </mrow>
+        <mo>,</mo>
+        <mrow>
+         <mi>Axes</mi>
+         <mo>&rightarrow;</mo>
+         <mi>False</mi>
+        </mrow>
+        <mo>,</mo>
+        <mrow>
+         <mi>PlotStyle</mi>
+         <mo>&rightarrow;</mo>
+         <mrow>
+          <mo>{</mo>
+          <mrow>
+           <mrow>
+            <mo>{</mo>
+            <mrow>
+             <mi>Black</mi>
+             <mo>,</mo>
+             <mi>Thick</mi>
+            </mrow>
+            <mo>}</mo>
+           </mrow>
+           <mo>,</mo>
+           <mrow>
+            <mo>{</mo>
+            <mrow>
+             <mi>Black</mi>
+             <mo>,</mo>
+             <mi>Thick</mi>
+            </mrow>
+            <mo>}</mo>
+           </mrow>
+          </mrow>
+          <mo>}</mo>
+         </mrow>
+        </mrow>
+       </mrow>
+       <mo>]</mo>
+      </mrow>
+     </mrow>
+     <mo>}</mo>
+    </mrow>
+    <mo>]</mo>
+   </mrow>
+  </mrow>
+  <mo>;</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Text">
+ Animazione grafica dell' intero sistema:
+</p>
+
+
+
+<p class="Input">
+ <img src="HTMLFiles/BilanciaMezzaLuna2_13.gif" alt="BilanciaMezzaLuna2_13.gif" width="1588" height="140" style="vertical-align:middle" />
+</p>
+
+
+
+
+
+<!-- // *** Barra di navigazione - inizio *** // -->
+<hr align="center" width="100%">
+<center>
+<table class="navbar">
+  <tbody>
+    <tr>
+      <td><a href="../../index.html">HOME</a></td>
+      <td><a href="../../Personal/personal.html">PERSONAL</a></td>
+      <td><a href="../../Projects/projects.html">PROJECTS</a></td>
+      <td>LINKS</td>
+      <td><a href="mailto:eziogale@libero.it">E-MAIL</a></td>
+    </tr>
+  </tbody>
+</table>
+</center>
+<hr align="center" width="100%">
+<!-- // *** Barra di navigazione - fine *** // -->
+</body>
+
+</html>
