@@ -1,0 +1,443 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="HTMLFiles/pmathml.xsl"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1 plus MathML 2.0//EN"
+        "HTMLFiles/xhtml-math11-f.dtd">
+
+
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+ <title>
+  rubik4
+ </title>
+ <link href="HTMLFiles/rubik4.css" rel="stylesheet" type="text/css" />
+ <link href="../../css/common.css" rel="stylesheet" type="text/css">
+</head>
+
+<body style="background-color: rgb(255, 255, 255);">
+<!-- // *** Barra di navigazione - inizio *** // -->
+<hr align="center" width="100%">
+<center>
+<table class="navbar">
+  <tbody>
+    <tr>
+      <td><a href="../../index.html">HOME</a></td>
+      <td><a href="../../Personal/personal.html">PERSONAL</a></td>
+      <td><a href="../../Projects/projects.html">PROJECTS</a></td>
+      <td>LINKS</td>
+      <td><a href="mailto:eziogale@libero.it">E-MAIL</a></td>
+    </tr>
+  </tbody>
+</table>
+</center>
+<hr align="center" width="100%">
+<!-- // *** Barra di navigazione - fine *** // -->
+
+<p class="Title">
+ Rubik Cube
+</p>
+
+
+<p class="Graphics">
+ <img src="HTMLFiles/anim.gif" alt="rubik4_1.gif" width="216" height="216" style="vertical-align:middle" />
+</p>
+
+<p class="Text">
+ To find the model that best fits the popular game it's useful to look at the cube as a mechanical object rather than an abstarct mathematical one.<br />Hold a cube in your hands, for ours porpouse it shows tree degrees of freedom: the tree rotations. We only consider four posistion of each rotation. 
+</p>
+
+
+
+<p class="Text">
+ In the Rubik's one, you can choose three blocks to rotate on each axes of rotation, so all the different configurations are: 4 position per rotation, 3 blocks to move for each axis, 3 axes.
+</p>
+
+
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mi>configurations</mi>
+  <mtext> </mtext>
+  <mo>=</mo>
+  <mtext> </mtext>
+  <msup>
+   <mrow>
+    <mo>(</mo>
+    <msup>
+     <mn>4</mn>
+     <mn>3</mn>
+    </msup>
+    <mo>)</mo>
+   </mrow>
+   <mn>3</mn>
+  </msup>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mn>262144</mn>
+</math>
+</p>
+
+<p class="Text">
+ All the configurations can be thought as points in the space. Each possible movement is a step in a particular direction of the space.<br />The dimensions of the space can be found by counting how many distinct points are reachable in one step. We find 2 way for each rotation (clockwise, anticlockwise), 3 block to move for axis, 3 axes.
+</p>
+
+
+
+<p class="Text">
+ The number of reachable configurations is 2 * 3 * 3 = 18. The dimensions are 9.
+</p>
+
+
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mi>dimensions</mi>
+  <mtext> </mtext>
+  <mo>=</mo>
+  <mtext> </mtext>
+  <mrow>
+   <mn>3</mn>
+   <mo>&middot;</mo>
+   <mn>3</mn>
+  </mrow>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mn>9</mn>
+</math>
+</p>
+
+<p class="Text">
+ How many movements I've got to do to reach the final configuration?
+</p>
+
+
+
+<p class="Text">
+ It's useful to think at the problem as an iperspace of dimension 9.
+</p>
+
+
+
+<p class="Text">
+ Hour metric in this space is simply the number of single movent applied the the cube. The space is build by 9 variables each of them assuming four values.
+</p>
+
+
+
+<p class="Text">
+ It's useful to visualize this space in 2 D. A grid of 4 lines shows all the points (configurations) that fill the space.
+</p>
+
+
+
+<p class="Input">
+ <img src="HTMLFiles/rubik4_2.gif" alt="rubik4_2.gif" width="141" height="141" style="vertical-align:middle" />
+</p>
+
+<p class="Text">
+ Which is the worst case? How many movements do I have to do to reach that point? In 2D the longer walk is the diagonal. Be carful: the only walks allowed are build by the segments parallel to each axis.
+</p>
+
+
+
+<p class="Text">
+ So you can find that to reach two points of the smallest square you have to walk two lines. This happens in 2D.
+</p>
+
+
+
+<p class="Text">
+ In 3D you reach the point opposite to the major diagonal of the smallest cube with tree steps.
+</p>
+
+
+
+<p class="Input">
+ <img src="HTMLFiles/rubik4_3.gif" alt="rubik4_3.gif" width="308" height="96" style="vertical-align:middle" />
+</p>
+
+<p class="Text">
+ Each axis of the space can assume 4 values. To reach to opposite vertex of the ipercube we need 3 steps each axis.
+</p>
+
+
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mi>maxsteps</mi>
+  <mtext> </mtext>
+  <mo>=</mo>
+  <mtext> </mtext>
+  <mrow>
+   <mrow>
+    <mo>(</mo>
+    <mrow>
+     <mn>4</mn>
+     <mtext> </mtext>
+     <mo>-</mo>
+     <mtext> </mtext>
+     <mn>1</mn>
+    </mrow>
+    <mo>)</mo>
+   </mrow>
+   <mo>&middot;</mo>
+   <mi>dimensions</mi>
+  </mrow>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mn>27</mn>
+</math>
+</p>
+
+<p class="Text">
+ The count of maxsteps not involves the count of the configurations.
+</p>
+
+
+
+<p class="Text">
+ The count of the configurations shown above is not correct. We have to take into account that the distinct configurations are fewer.<br />In fact groups of tree movements along the same axis are equivalent to a rotation of the whole cube.
+</p>
+
+
+
+<p class="Text">
+ Starting from a base configuration:
+</p>
+
+
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mrow>
+   <mo>{</mo>
+   <mrow>
+    <mi>ax</mi>
+    <mo>,</mo>
+    <mtext>  </mtext>
+    <mi>bx</mi>
+    <mo>,</mo>
+    <mtext>  </mtext>
+    <mi>cx</mi>
+    <mo>,</mo>
+    <mtext>  </mtext>
+    <mi>ay</mi>
+    <mo>,</mo>
+    <mtext>  </mtext>
+    <mi>by</mi>
+    <mo>,</mo>
+    <mtext>  </mtext>
+    <mi>cy</mi>
+    <mo>,</mo>
+    <mtext>  </mtext>
+    <mi>az</mi>
+    <mo>,</mo>
+    <mtext>  </mtext>
+    <mi>bz</mi>
+    <mo>,</mo>
+    <mtext>  </mtext>
+    <mi>cz</mi>
+   </mrow>
+   <mo>}</mo>
+  </mrow>
+  <mo>;</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Text">
+ all the configurations are obtained multiplying each element by n &isin; {1, 2, 3, 4} modulus 4.
+</p>
+
+
+
+<p class="Text">
+ The equivalents ones can be found multiplying by n all the elements belonging to the same axis.
+</p>
+
+
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mrow>
+   <mo>{</mo>
+   <mrow>
+    <mrow>
+     <mo>{</mo>
+     <mrow>
+      <mi>ax</mi>
+      <mo>,</mo>
+      <mtext> </mtext>
+      <mi>bx</mi>
+      <mo>,</mo>
+      <mtext> </mtext>
+      <mi>cx</mi>
+     </mrow>
+     <mo>}</mo>
+    </mrow>
+    <mo>,</mo>
+    <mtext> </mtext>
+    <mrow>
+     <mo>{</mo>
+     <mrow>
+      <mi>ay</mi>
+      <mo>,</mo>
+      <mtext> </mtext>
+      <mi>by</mi>
+      <mo>,</mo>
+      <mtext> </mtext>
+      <mi>cy</mi>
+     </mrow>
+     <mo>}</mo>
+    </mrow>
+    <mo>,</mo>
+    <mtext> </mtext>
+    <mrow>
+     <mo>{</mo>
+     <mrow>
+      <mi>az</mi>
+      <mo>,</mo>
+      <mtext> </mtext>
+      <mi>bz</mi>
+      <mo>,</mo>
+      <mtext> </mtext>
+      <mi>cz</mi>
+     </mrow>
+     <mo>}</mo>
+    </mrow>
+   </mrow>
+   <mo>}</mo>
+  </mrow>
+  <mo>;</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Text">
+ All the possible transformation are:
+</p>
+
+
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mn>4</mn>
+  <mo>&middot;</mo>
+  <msup>
+   <mn>2</mn>
+   <mn>3</mn>
+  </msup>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mn>32</mn>
+</math>
+</p>
+
+<p class="Text">
+ So there are 32 redundant configurations.
+</p>
+
+
+
+<p class="Text">
+ The total number of configurations, taking into account the redundant ones, are: 
+</p>
+
+
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mi>configurations</mi>
+  <mtext> </mtext>
+  <mo>=</mo>
+  <mtext> </mtext>
+  <mfrac>
+   <msup>
+    <mrow>
+     <mo>(</mo>
+     <msup>
+      <mn>4</mn>
+      <mn>3</mn>
+     </msup>
+     <mo>)</mo>
+    </mrow>
+    <mn>3</mn>
+   </msup>
+   <mrow>
+    <mn>4</mn>
+    <mo>&middot;</mo>
+    <msup>
+     <mn>2</mn>
+     <mn>3</mn>
+    </msup>
+   </mrow>
+  </mfrac>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mn>8192</mn>
+</math>
+</p>
+
+<p class="Text">
+ In conclusion the space of the configurations is large but at least in 27 movements you can reach the end. Naturally you have to choose the right way.
+</p>
+
+
+
+<p class="Text">
+ It would be useful to code a cost function that shows how far we are from the solution to implement an auto-play game.
+</p>
+
+
+
+
+
+
+
+<!-- // *** Barra di navigazione - inizio *** // -->
+<hr align="center" width="100%">
+<center>
+<table class="navbar">
+  <tbody>
+    <tr>
+      <td><a href="../../index.html">HOME</a></td>
+      <td><a href="../../Personal/personal.html">PERSONAL</a></td>
+      <td><a href="../../Projects/projects.html">PROJECTS</a></td>
+      <td>LINKS</td>
+      <td><a href="mailto:eziogale@libero.it">E-MAIL</a></td>
+    </tr>
+  </tbody>
+</table>
+</center>
+<hr align="center" width="100%">
+<!-- // *** Barra di navigazione - fine *** // -->
+</body>
+
+</html>
