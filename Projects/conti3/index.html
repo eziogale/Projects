@@ -1,0 +1,3886 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="HTMLFiles/pmathml.xsl"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1 plus MathML 2.0//EN"
+        "HTMLFiles/xhtml-math11-f.dtd">
+
+
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+ <title>
+  contisimpl3
+ </title>
+ <link href="HTMLFiles/contisimpl3.css" rel="stylesheet" type="text/css" />
+ <link href="../../css/common.css" rel="stylesheet" type="text/css">
+</head>
+
+<body style="background-color: rgb(255, 255, 255);">
+<!-- // *** Barra di navigazione - inizio *** // -->
+<hr align="center" width="100%">
+<center>
+<table class="navbar">
+  <tbody>
+    <tr>
+      <td><a href="../../index.html">HOME</a></td>
+      <td><a href="../../Personal/personal.html">PERSONAL</a></td>
+      <td><a href="../../Projects/projects.html">PROJECTS</a></td>
+      <td>LINKS</td>
+      <td><a href="mailto:eziogale@libero.it">E-MAIL</a></td>
+    </tr>
+  </tbody>
+</table>
+</center>
+<hr align="center" width="100%">
+<!-- // *** Barra di navigazione - fine *** // -->
+
+<p class="Title">
+ Conti
+</p>
+
+
+
+<p class="Input">
+ <img src="HTMLFiles/contisimpl3_1.gif" alt="contisimpl3_1.gif" width="489" height="248" style="vertical-align:middle" />
+</p>
+
+<p class="Section">
+ Intro
+</p>
+
+
+
+<p class="Text">
+ Per gestire le transazioni economiche tra N persone si &egrave; sviluppato un programma dedicato. Il software salva lo stato dei debiti che corrono tra gli utenti in una matrice; ogni elemento contiene il debito dell'utente identificato col numero di riga con quello identificato dal numero della colonna. L'informazione &egrave; tutta contenuta nella matrice triangolare superiore, tuttavia &egrave; risultato utile riempire la triangolare inferiore con i valori opposti, la diagonale &egrave; nulla.
+</p>
+
+
+
+<p class="Text">
+ Dopo un certo tempo di utilizzo del software capita che a fronte di numerose transazioni qualche casellina riporti valori eccessivi nonostante il totale debiti di un utente sia limitato.
+</p>
+
+
+
+<p class="Text">
+ Se ad esempio l'utente A deve 5 a B, B deve 5 a C &egrave; palese che la transazione riguarda A e C.
+</p>
+
+
+
+<p class="Text">
+ Esiste in verit&agrave; un altro criterio pi&ugrave; intuitivo. La situazione dei debiti &egrave; pi&ugrave; sinteticamente espressa da un numero inferiore di valori: i totali debiti di ciascuno (e non i singoli debiti). Si pu&ograve; pensare a questa visione come &quot;a cassa comune&quot;.
+</p>
+
+
+
+<p class="Text">
+ L'informazione sulla situazione economica della casa &egrave; tutta contenuta nella rappresentazione &quot;totale debiti di ciascuno&quot;. Fissati i valori dei &quot;debiti totali&quot; ci sono infiniti modi di riempire le caselle della rappresentazione a &quot;matrice&quot;.
+</p>
+
+
+
+<p class="Text">
+ Ci si propone di studiare il problema per passare da una rappresentazione all'altra. Vista la praticit&agrave; della rappresentazione &quot;a matrice&quot;, si vuole inoltre trovare la rappresentazione ottima (se esiste, se &egrave; unica o meno...) a partire dai valori numerici dei &quot;debiti totali&quot;.
+</p>
+
+
+
+<p class="Section">
+ Analitical
+</p>
+
+
+
+<p class="Text">
+ N persone. N importi. <span><span><math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mfrac>
+   <mn>1</mn>
+   <mn>2</mn>
+  </mfrac>
+  <mo>&middot;</mo>
+  <mi>N</mi>
+  <mo>&middot;</mo>
+  <mrow>
+   <mo>(</mo>
+   <mrow>
+    <mi>N</mi>
+    <mtext> </mtext>
+    <mo>-</mo>
+    <mtext> </mtext>
+    <mn>1</mn>
+   </mrow>
+   <mo>)</mo>
+  </mrow>
+ </mrow>
+</math></span></span> transazioni
+</p>
+
+
+
+<p class="Text">
+ Questa &egrave; la rappresentazione &quot;a matrice&quot;:
+</p>
+
+
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mrow>
+   <mi>mn</mi>
+   <mo>[</mo>
+   <mi>n_</mi>
+   <mo>]</mo>
+  </mrow>
+  <mo>:=</mo>
+  <mrow>
+   <mi>Module</mi>
+   <mo>[</mo>
+   <mrow>
+    <mrow>
+     <mo>{</mo>
+     <mo>}</mo>
+    </mrow>
+    <mo>,</mo>
+    <mrow>
+     <mi>Partition</mi>
+     <mo>[</mo>
+     <mrow>
+      <mrow>
+       <mi>Table</mi>
+       <mo>[</mo>
+       <mrow>
+        <mrow>
+         <mi>If</mi>
+         <mo>[</mo>
+         <mrow>
+          <mrow>
+           <mrow>
+            <mi>Mod</mi>
+            <mo>[</mo>
+            <mrow>
+             <mrow>
+              <mi>i</mi>
+              <mo>-</mo>
+              <mn>1</mn>
+             </mrow>
+             <mo>,</mo>
+             <mrow>
+              <mi>n</mi>
+              <mo>+</mo>
+              <mn>1</mn>
+             </mrow>
+            </mrow>
+            <mo>]</mo>
+           </mrow>
+           <mo>&Equal;</mo>
+           <mn>0</mn>
+          </mrow>
+          <mo>,</mo>
+          <mn>0</mn>
+          <mo>,</mo>
+          <mrow>
+           <mi>If</mi>
+           <mo>[</mo>
+           <mrow>
+            <mrow>
+             <mrow>
+              <mrow>
+               <mi>Quotient</mi>
+               <mo>[</mo>
+               <mrow>
+                <mrow>
+                 <mi>i</mi>
+                 <mo>-</mo>
+                 <mn>1</mn>
+                </mrow>
+                <mo>,</mo>
+                <mi>n</mi>
+               </mrow>
+               <mo>]</mo>
+              </mrow>
+              <mo>-</mo>
+              <mrow>
+               <mi>Mod</mi>
+               <mo>[</mo>
+               <mrow>
+                <mrow>
+                 <mi>i</mi>
+                 <mo>-</mo>
+                 <mn>1</mn>
+                </mrow>
+                <mo>,</mo>
+                <mi>n</mi>
+               </mrow>
+               <mo>]</mo>
+              </mrow>
+             </mrow>
+             <mo>&lt;</mo>
+             <mn>0</mn>
+            </mrow>
+            <mo>,</mo>
+            <msub>
+             <mi>a</mi>
+             <mrow>
+              <mrow>
+               <mrow>
+                <mi>Mod</mi>
+                <mo>[</mo>
+                <mrow>
+                 <mrow>
+                  <mi>i</mi>
+                  <mo>-</mo>
+                  <mn>1</mn>
+                 </mrow>
+                 <mo>,</mo>
+                 <mi>n</mi>
+                </mrow>
+                <mo>]</mo>
+               </mrow>
+               <mo>+</mo>
+               <mn>1</mn>
+              </mrow>
+              <mo>,</mo>
+              <mrow>
+               <mrow>
+                <mi>Quotient</mi>
+                <mo>[</mo>
+                <mrow>
+                 <mrow>
+                  <mi>i</mi>
+                  <mo>-</mo>
+                  <mn>1</mn>
+                 </mrow>
+                 <mo>,</mo>
+                 <mi>n</mi>
+                </mrow>
+                <mo>]</mo>
+               </mrow>
+               <mo>+</mo>
+               <mn>1</mn>
+              </mrow>
+             </mrow>
+            </msub>
+            <mo>,</mo>
+            <mrow>
+             <mo>-</mo>
+             <msub>
+              <mi>a</mi>
+              <mrow>
+               <mrow>
+                <mrow>
+                 <mi>Quotient</mi>
+                 <mo>[</mo>
+                 <mrow>
+                  <mrow>
+                   <mi>i</mi>
+                   <mo>-</mo>
+                   <mn>1</mn>
+                  </mrow>
+                  <mo>,</mo>
+                  <mi>n</mi>
+                 </mrow>
+                 <mo>]</mo>
+                </mrow>
+                <mo>+</mo>
+                <mn>1</mn>
+               </mrow>
+               <mo>,</mo>
+               <mrow>
+                <mrow>
+                 <mi>Mod</mi>
+                 <mo>[</mo>
+                 <mrow>
+                  <mrow>
+                   <mi>i</mi>
+                   <mo>-</mo>
+                   <mn>1</mn>
+                  </mrow>
+                  <mo>,</mo>
+                  <mi>n</mi>
+                 </mrow>
+                 <mo>]</mo>
+                </mrow>
+                <mo>+</mo>
+                <mn>1</mn>
+               </mrow>
+              </mrow>
+             </msub>
+            </mrow>
+           </mrow>
+           <mo>]</mo>
+          </mrow>
+         </mrow>
+         <mo>]</mo>
+        </mrow>
+        <mo>,</mo>
+        <mrow>
+         <mo>{</mo>
+         <mrow>
+          <mi>i</mi>
+          <mo>,</mo>
+          <msup>
+           <mi>n</mi>
+           <mn>2</mn>
+          </msup>
+         </mrow>
+         <mo>}</mo>
+        </mrow>
+       </mrow>
+       <mo>]</mo>
+      </mrow>
+      <mo>,</mo>
+      <mi>n</mi>
+     </mrow>
+     <mo>]</mo>
+    </mrow>
+   </mrow>
+   <mo>]</mo>
+  </mrow>
+ </mrow>
+</math>
+</p>
+
+<p class="Input">
+ <img src="HTMLFiles/contisimpl3_2.gif" alt="contisimpl3_2.gif" width="71" height="26" style="vertical-align:middle" />
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mo>(</mo>
+  <mtable>
+   <mtr>
+    <mtd>
+     <mn>0</mn>
+    </mtd>
+    <mtd>
+     <msub>
+      <mi>a</mi>
+      <mrow>
+       <mn>2</mn>
+       <mo>,</mo>
+       <mn>1</mn>
+      </mrow>
+     </msub>
+    </mtd>
+    <mtd>
+     <msub>
+      <mi>a</mi>
+      <mrow>
+       <mn>3</mn>
+       <mo>,</mo>
+       <mn>1</mn>
+      </mrow>
+     </msub>
+    </mtd>
+    <mtd>
+     <msub>
+      <mi>a</mi>
+      <mrow>
+       <mn>4</mn>
+       <mo>,</mo>
+       <mn>1</mn>
+      </mrow>
+     </msub>
+    </mtd>
+   </mtr>
+   <mtr>
+    <mtd>
+     <mrow>
+      <mo>-</mo>
+      <msub>
+       <mi>a</mi>
+       <mrow>
+        <mn>2</mn>
+        <mo>,</mo>
+        <mn>1</mn>
+       </mrow>
+      </msub>
+     </mrow>
+    </mtd>
+    <mtd>
+     <mn>0</mn>
+    </mtd>
+    <mtd>
+     <msub>
+      <mi>a</mi>
+      <mrow>
+       <mn>3</mn>
+       <mo>,</mo>
+       <mn>2</mn>
+      </mrow>
+     </msub>
+    </mtd>
+    <mtd>
+     <msub>
+      <mi>a</mi>
+      <mrow>
+       <mn>4</mn>
+       <mo>,</mo>
+       <mn>2</mn>
+      </mrow>
+     </msub>
+    </mtd>
+   </mtr>
+   <mtr>
+    <mtd>
+     <mrow>
+      <mo>-</mo>
+      <msub>
+       <mi>a</mi>
+       <mrow>
+        <mn>3</mn>
+        <mo>,</mo>
+        <mn>1</mn>
+       </mrow>
+      </msub>
+     </mrow>
+    </mtd>
+    <mtd>
+     <mrow>
+      <mo>-</mo>
+      <msub>
+       <mi>a</mi>
+       <mrow>
+        <mn>3</mn>
+        <mo>,</mo>
+        <mn>2</mn>
+       </mrow>
+      </msub>
+     </mrow>
+    </mtd>
+    <mtd>
+     <mn>0</mn>
+    </mtd>
+    <mtd>
+     <msub>
+      <mi>a</mi>
+      <mrow>
+       <mn>4</mn>
+       <mo>,</mo>
+       <mn>3</mn>
+      </mrow>
+     </msub>
+    </mtd>
+   </mtr>
+   <mtr>
+    <mtd>
+     <mrow>
+      <mo>-</mo>
+      <msub>
+       <mi>a</mi>
+       <mrow>
+        <mn>4</mn>
+        <mo>,</mo>
+        <mn>1</mn>
+       </mrow>
+      </msub>
+     </mrow>
+    </mtd>
+    <mtd>
+     <mrow>
+      <mo>-</mo>
+      <msub>
+       <mi>a</mi>
+       <mrow>
+        <mn>4</mn>
+        <mo>,</mo>
+        <mn>2</mn>
+       </mrow>
+      </msub>
+     </mrow>
+    </mtd>
+    <mtd>
+     <mrow>
+      <mo>-</mo>
+      <msub>
+       <mi>a</mi>
+       <mrow>
+        <mn>4</mn>
+        <mo>,</mo>
+        <mn>3</mn>
+       </mrow>
+      </msub>
+     </mrow>
+    </mtd>
+    <mtd>
+     <mn>0</mn>
+    </mtd>
+   </mtr>
+  </mtable>
+  <mo>)</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Text">
+ Le nostre incognite sono gli elementi della triangolare superiore. Le chiameremo vars.
+</p>
+
+
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mi>vars</mi>
+  <mo>=</mo>
+  <mrow>
+   <mi>Flatten</mi>
+   <mo>[</mo>
+   <mrow>
+    <mi>Drop</mi>
+    <mo>[</mo>
+    <mrow>
+     <mrow>
+      <mi>Table</mi>
+      <mo>[</mo>
+      <mrow>
+       <msub>
+        <mi>a</mi>
+        <mrow>
+         <mi>x</mi>
+         <mo>,</mo>
+         <mi>y</mi>
+        </mrow>
+       </msub>
+       <mo>,</mo>
+       <mrow>
+        <mo>{</mo>
+        <mrow>
+         <mi>x</mi>
+         <mo>,</mo>
+         <mrow>
+          <mi>Length</mi>
+          <mo>[</mo>
+          <mi>m</mi>
+          <mo>]</mo>
+         </mrow>
+        </mrow>
+        <mo>}</mo>
+       </mrow>
+       <mo>,</mo>
+       <mrow>
+        <mo>{</mo>
+        <mrow>
+         <mi>y</mi>
+         <mo>,</mo>
+         <mrow>
+          <mi>x</mi>
+          <mo>-</mo>
+          <mn>1</mn>
+         </mrow>
+        </mrow>
+        <mo>}</mo>
+       </mrow>
+      </mrow>
+      <mo>]</mo>
+     </mrow>
+     <mo>,</mo>
+     <mn>1</mn>
+    </mrow>
+    <mo>]</mo>
+   </mrow>
+   <mo>]</mo>
+  </mrow>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mo>{</mo>
+  <mrow>
+   <msub>
+    <mi>a</mi>
+    <mrow>
+     <mn>2</mn>
+     <mo>,</mo>
+     <mn>1</mn>
+    </mrow>
+   </msub>
+   <mo>,</mo>
+   <msub>
+    <mi>a</mi>
+    <mrow>
+     <mn>3</mn>
+     <mo>,</mo>
+     <mn>1</mn>
+    </mrow>
+   </msub>
+   <mo>,</mo>
+   <msub>
+    <mi>a</mi>
+    <mrow>
+     <mn>3</mn>
+     <mo>,</mo>
+     <mn>2</mn>
+    </mrow>
+   </msub>
+   <mo>,</mo>
+   <msub>
+    <mi>a</mi>
+    <mrow>
+     <mn>4</mn>
+     <mo>,</mo>
+     <mn>1</mn>
+    </mrow>
+   </msub>
+   <mo>,</mo>
+   <msub>
+    <mi>a</mi>
+    <mrow>
+     <mn>4</mn>
+     <mo>,</mo>
+     <mn>2</mn>
+    </mrow>
+   </msub>
+   <mo>,</mo>
+   <msub>
+    <mi>a</mi>
+    <mrow>
+     <mn>4</mn>
+     <mo>,</mo>
+     <mn>3</mn>
+    </mrow>
+   </msub>
+  </mrow>
+  <mo>}</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Text">
+ L'unico vincolo cui devono soddisfare le incognite &egrave; che la somma degli elementi di ciascuna riga (o colonna) &egrave; noto. <br />Sono dati infatti gli N valori corrispondenti ai &quot;debiti totali&quot;.
+</p>
+
+
+
+<p class="Input">
+ <img src="HTMLFiles/contisimpl3_3.gif" alt="contisimpl3_3.gif" width="150" height="48" style="vertical-align:middle" />
+</p>
+
+<table class='Output'>
+ <tr style='vertical-align: baseline;'>
+  <td style='text-align: left;'><span><math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mrow>
+   <mo>-</mo>
+   <msub>
+    <mi>a</mi>
+    <mrow>
+     <mn>2</mn>
+     <mo>,</mo>
+     <mn>1</mn>
+    </mrow>
+   </msub>
+  </mrow>
+  <mo>-</mo>
+  <msub>
+   <mi>a</mi>
+   <mrow>
+    <mn>3</mn>
+    <mo>,</mo>
+    <mn>1</mn>
+   </mrow>
+  </msub>
+  <mo>-</mo>
+  <msub>
+   <mi>a</mi>
+   <mrow>
+    <mn>4</mn>
+    <mo>,</mo>
+    <mn>1</mn>
+   </mrow>
+  </msub>
+ </mrow>
+</math></span></td>
+ </tr>
+ <tr style='vertical-align: baseline;'>
+  <td style='text-align: left;'><span><math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <msub>
+   <mi>a</mi>
+   <mrow>
+    <mn>2</mn>
+    <mo>,</mo>
+    <mn>1</mn>
+   </mrow>
+  </msub>
+  <mo>-</mo>
+  <msub>
+   <mi>a</mi>
+   <mrow>
+    <mn>3</mn>
+    <mo>,</mo>
+    <mn>2</mn>
+   </mrow>
+  </msub>
+  <mo>-</mo>
+  <msub>
+   <mi>a</mi>
+   <mrow>
+    <mn>4</mn>
+    <mo>,</mo>
+    <mn>2</mn>
+   </mrow>
+  </msub>
+ </mrow>
+</math></span></td>
+ </tr>
+ <tr style='vertical-align: baseline;'>
+  <td style='text-align: left;'><span><math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <msub>
+   <mi>a</mi>
+   <mrow>
+    <mn>3</mn>
+    <mo>,</mo>
+    <mn>1</mn>
+   </mrow>
+  </msub>
+  <mo>+</mo>
+  <msub>
+   <mi>a</mi>
+   <mrow>
+    <mn>3</mn>
+    <mo>,</mo>
+    <mn>2</mn>
+   </mrow>
+  </msub>
+  <mo>-</mo>
+  <msub>
+   <mi>a</mi>
+   <mrow>
+    <mn>4</mn>
+    <mo>,</mo>
+    <mn>3</mn>
+   </mrow>
+  </msub>
+ </mrow>
+</math></span></td>
+ </tr>
+ <tr style='vertical-align: baseline;'>
+  <td style='text-align: left;'><span><math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <msub>
+   <mi>a</mi>
+   <mrow>
+    <mn>4</mn>
+    <mo>,</mo>
+    <mn>1</mn>
+   </mrow>
+  </msub>
+  <mo>+</mo>
+  <msub>
+   <mi>a</mi>
+   <mrow>
+    <mn>4</mn>
+    <mo>,</mo>
+    <mn>2</mn>
+   </mrow>
+  </msub>
+  <mo>+</mo>
+  <msub>
+   <mi>a</mi>
+   <mrow>
+    <mn>4</mn>
+    <mo>,</mo>
+    <mn>3</mn>
+   </mrow>
+  </msub>
+ </mrow>
+</math></span></td>
+ </tr>
+</table>
+
+<p class="Text">
+ Si imposta un sistema nelle <span><span><math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mfrac>
+   <mn>1</mn>
+   <mn>2</mn>
+  </mfrac>
+  <mo>&middot;</mo>
+  <mi>N</mi>
+  <mo>&middot;</mo>
+  <mrow>
+   <mo>(</mo>
+   <mrow>
+    <mi>N</mi>
+    <mtext> </mtext>
+    <mo>-</mo>
+    <mtext> </mtext>
+    <mn>1</mn>
+   </mrow>
+   <mo>)</mo>
+  </mrow>
+ </mrow>
+</math></span></span> incognite costituito da N equazioni.<br />Il problema risulta non chiuso gi&agrave; a partire da N=3 persone.
+</p>
+
+
+
+<p class="Text">
+ Questo sistema non omogeneo &egrave; rappresentabile geometricamente da una variet&agrave; lineare.
+</p>
+
+
+
+<p class="Text">
+ Si cerca di ottenere che la configurazione a &quot;matrice&quot;, ovvero le nostre vars, contenga valori piccoli.<br />Una possibile condizione geometrica che esprima questa condizione &egrave; che il modulo del vettore {vars} sia minimo.
+</p>
+
+
+
+<p class="Text">
+ Segue una funzione di utilit&agrave; che ci permette di passare dalla nostra rappresentazione &quot;a matrice&quot;, alla matrice caratteristica del sistema in questione.
+</p>
+
+
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mrow>
+   <mi>Matricedb</mi>
+   <mo>[</mo>
+   <mi>n_</mi>
+   <mo>]</mo>
+  </mrow>
+  <mo>:=</mo>
+  <mrow>
+   <mi>Module</mi>
+   <mo>[</mo>
+   <mrow>
+    <mrow>
+     <mo>{</mo>
+     <mrow>
+      <mi>m</mi>
+      <mo>,</mo>
+      <mi>vars</mi>
+      <mo>,</mo>
+      <mi>debt</mi>
+      <mo>,</mo>
+      <mi>res</mi>
+     </mrow>
+     <mo>}</mo>
+    </mrow>
+    <mo>,</mo>
+    <mrow>
+     <mrow>
+      <mi>m</mi>
+      <mo>=</mo>
+      <mrow>
+       <mi>mn</mi>
+       <mo>[</mo>
+       <mi>n</mi>
+       <mo>]</mo>
+      </mrow>
+     </mrow>
+     <mo>;</mo>
+     <mrow>
+      <mi>debt</mi>
+      <mo>=</mo>
+      <mrow>
+       <mrow>
+        <mo>(</mo>
+        <mrow>
+         <mrow>
+          <mo>-</mo>
+          <mrow>
+           <munderover>
+            <mo>&Sum;</mo>
+            <mrow>
+             <mi>i</mi>
+             <mo>=</mo>
+             <mn>1</mn>
+            </mrow>
+            <mrow>
+             <mi>Length</mi>
+             <mo>[</mo>
+             <mi>m</mi>
+             <mo>]</mo>
+            </mrow>
+           </munderover>
+           <mrow>
+            <mi>#1</mi>
+            <mo>&LeftDoubleBracket;</mo>
+            <mi>i</mi>
+            <mo>&RightDoubleBracket;</mo>
+           </mrow>
+          </mrow>
+         </mrow>
+         <mo>&amp;</mo>
+        </mrow>
+        <mo>)</mo>
+       </mrow>
+       <mo>/@</mo>
+       <mi>m</mi>
+      </mrow>
+     </mrow>
+     <mo>;</mo>
+     <mrow>
+      <mi>vars</mi>
+      <mo>=</mo>
+      <mrow>
+       <mi>Flatten</mi>
+       <mo>[</mo>
+       <mrow>
+        <mi>Drop</mi>
+        <mo>[</mo>
+        <mrow>
+         <mrow>
+          <mi>Table</mi>
+          <mo>[</mo>
+          <mrow>
+           <msub>
+            <mi>a</mi>
+            <mrow>
+             <mi>x</mi>
+             <mo>,</mo>
+             <mi>y</mi>
+            </mrow>
+           </msub>
+           <mo>,</mo>
+           <mrow>
+            <mo>{</mo>
+            <mrow>
+             <mi>x</mi>
+             <mo>,</mo>
+             <mrow>
+              <mi>Length</mi>
+              <mo>[</mo>
+              <mi>m</mi>
+              <mo>]</mo>
+             </mrow>
+            </mrow>
+            <mo>}</mo>
+           </mrow>
+           <mo>,</mo>
+           <mrow>
+            <mo>{</mo>
+            <mrow>
+             <mi>y</mi>
+             <mo>,</mo>
+             <mrow>
+              <mi>x</mi>
+              <mo>-</mo>
+              <mn>1</mn>
+             </mrow>
+            </mrow>
+            <mo>}</mo>
+           </mrow>
+          </mrow>
+          <mo>]</mo>
+         </mrow>
+         <mo>,</mo>
+         <mn>1</mn>
+        </mrow>
+        <mo>]</mo>
+       </mrow>
+       <mo>]</mo>
+      </mrow>
+     </mrow>
+     <mo>;</mo>
+     <mrow>
+      <mi>res</mi>
+      <mo>=</mo>
+      <mrow>
+       <mi>Table</mi>
+       <mo>[</mo>
+       <mrow>
+        <mrow>
+         <mrow>
+          <mo>(</mo>
+          <mrow>
+           <mrow>
+            <mi>Table</mi>
+            <mo>[</mo>
+            <mrow>
+             <mrow>
+              <mi>If</mi>
+              <mo>[</mo>
+              <mrow>
+               <mrow>
+                <mrow>
+                 <mrow>
+                  <mo>(</mo>
+                  <mrow>
+                   <mrow>
+                    <mi>vars</mi>
+                    <mo>&LeftDoubleBracket;</mo>
+                    <mi>i</mi>
+                    <mo>&RightDoubleBracket;</mo>
+                   </mrow>
+                   <mo>+</mo>
+                   <mi>#1</mi>
+                  </mrow>
+                  <mo>)</mo>
+                 </mrow>
+                 <mo>&middot;</mo>
+                 <mrow>
+                  <mo>(</mo>
+                  <mrow>
+                   <mrow>
+                    <mi>vars</mi>
+                    <mo>&LeftDoubleBracket;</mo>
+                    <mi>i</mi>
+                    <mo>&RightDoubleBracket;</mo>
+                   </mrow>
+                   <mo>-</mo>
+                   <mi>#1</mi>
+                  </mrow>
+                  <mo>)</mo>
+                 </mrow>
+                </mrow>
+                <mo>===</mo>
+                <mn>0</mn>
+               </mrow>
+               <mo>,</mo>
+               <mfrac>
+                <mi>#1</mi>
+                <mrow>
+                 <mi>vars</mi>
+                 <mo>&LeftDoubleBracket;</mo>
+                 <mi>i</mi>
+                 <mo>&RightDoubleBracket;</mo>
+                </mrow>
+               </mfrac>
+               <mo>,</mo>
+               <mn>0</mn>
+              </mrow>
+              <mo>]</mo>
+             </mrow>
+             <mo>,</mo>
+             <mrow>
+              <mo>{</mo>
+              <mrow>
+               <mi>i</mi>
+               <mo>,</mo>
+               <mrow>
+                <mi>Length</mi>
+                <mo>[</mo>
+                <mi>vars</mi>
+                <mo>]</mo>
+               </mrow>
+              </mrow>
+              <mo>}</mo>
+             </mrow>
+            </mrow>
+            <mo>]</mo>
+           </mrow>
+           <mo>&amp;</mo>
+          </mrow>
+          <mo>)</mo>
+         </mrow>
+         <mo>/@</mo>
+         <mrow>
+          <mo>(</mo>
+          <mrow>
+           <mrow>
+            <mi>debt</mi>
+            <mo>&LeftDoubleBracket;</mo>
+            <mi>j</mi>
+            <mo>&RightDoubleBracket;</mo>
+           </mrow>
+           <mo>/.</mo>
+           <mtext>&VeryThinSpace;</mtext>
+           <mrow>
+            <mi>Plus</mi>
+            <mo>&rightarrow;</mo>
+            <mi>List</mi>
+           </mrow>
+          </mrow>
+          <mo>)</mo>
+         </mrow>
+        </mrow>
+        <mo>,</mo>
+        <mrow>
+         <mo>{</mo>
+         <mrow>
+          <mi>j</mi>
+          <mo>,</mo>
+          <mrow>
+           <mi>Length</mi>
+           <mo>[</mo>
+           <mi>m</mi>
+           <mo>]</mo>
+          </mrow>
+         </mrow>
+         <mo>}</mo>
+        </mrow>
+       </mrow>
+       <mo>]</mo>
+      </mrow>
+     </mrow>
+     <mo>;</mo>
+     <mrow>
+      <mrow>
+       <mo>(</mo>
+       <mrow>
+        <mrow>
+         <mi>Plus</mi>
+         <mo>@@</mo>
+         <mi>#1</mi>
+        </mrow>
+        <mo>&amp;</mo>
+       </mrow>
+       <mo>)</mo>
+      </mrow>
+      <mo>/@</mo>
+      <mi>res</mi>
+     </mrow>
+    </mrow>
+   </mrow>
+   <mo>]</mo>
+  </mrow>
+ </mrow>
+</math>
+</p>
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mi>Table</mi>
+  <mo>[</mo>
+  <mrow>
+   <mrow>
+    <mi>MatrixForm</mi>
+    <mo>[</mo>
+    <mrow>
+     <mi>Matricedb</mi>
+     <mo>[</mo>
+     <mi>i</mi>
+     <mo>]</mo>
+    </mrow>
+    <mo>]</mo>
+   </mrow>
+   <mo>,</mo>
+   <mtext> </mtext>
+   <mrow>
+    <mo>{</mo>
+    <mrow>
+     <mi>i</mi>
+     <mo>,</mo>
+     <mtext> </mtext>
+     <mn>3</mn>
+     <mo>,</mo>
+     <mtext> </mtext>
+     <mn>5</mn>
+    </mrow>
+    <mo>}</mo>
+   </mrow>
+  </mrow>
+  <mo>]</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mo>{</mo>
+  <mrow>
+   <mrow>
+    <mo>(</mo>
+    <mtable>
+     <mtr>
+      <mtd>
+       <mrow>
+        <mo>-</mo>
+        <mn>1</mn>
+       </mrow>
+      </mtd>
+      <mtd>
+       <mrow>
+        <mo>-</mo>
+        <mn>1</mn>
+       </mrow>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+     </mtr>
+     <mtr>
+      <mtd>
+       <mn>1</mn>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mrow>
+        <mo>-</mo>
+        <mn>1</mn>
+       </mrow>
+      </mtd>
+     </mtr>
+     <mtr>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mn>1</mn>
+      </mtd>
+      <mtd>
+       <mn>1</mn>
+      </mtd>
+     </mtr>
+    </mtable>
+    <mo>)</mo>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mo>(</mo>
+    <mtable>
+     <mtr>
+      <mtd>
+       <mrow>
+        <mo>-</mo>
+        <mn>1</mn>
+       </mrow>
+      </mtd>
+      <mtd>
+       <mrow>
+        <mo>-</mo>
+        <mn>1</mn>
+       </mrow>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mrow>
+        <mo>-</mo>
+        <mn>1</mn>
+       </mrow>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+     </mtr>
+     <mtr>
+      <mtd>
+       <mn>1</mn>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mrow>
+        <mo>-</mo>
+        <mn>1</mn>
+       </mrow>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mrow>
+        <mo>-</mo>
+        <mn>1</mn>
+       </mrow>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+     </mtr>
+     <mtr>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mn>1</mn>
+      </mtd>
+      <mtd>
+       <mn>1</mn>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mrow>
+        <mo>-</mo>
+        <mn>1</mn>
+       </mrow>
+      </mtd>
+     </mtr>
+     <mtr>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mn>1</mn>
+      </mtd>
+      <mtd>
+       <mn>1</mn>
+      </mtd>
+      <mtd>
+       <mn>1</mn>
+      </mtd>
+     </mtr>
+    </mtable>
+    <mo>)</mo>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mo>(</mo>
+    <mtable>
+     <mtr>
+      <mtd>
+       <mrow>
+        <mo>-</mo>
+        <mn>1</mn>
+       </mrow>
+      </mtd>
+      <mtd>
+       <mrow>
+        <mo>-</mo>
+        <mn>1</mn>
+       </mrow>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mrow>
+        <mo>-</mo>
+        <mn>1</mn>
+       </mrow>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mrow>
+        <mo>-</mo>
+        <mn>1</mn>
+       </mrow>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+     </mtr>
+     <mtr>
+      <mtd>
+       <mn>1</mn>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mrow>
+        <mo>-</mo>
+        <mn>1</mn>
+       </mrow>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mrow>
+        <mo>-</mo>
+        <mn>1</mn>
+       </mrow>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mrow>
+        <mo>-</mo>
+        <mn>1</mn>
+       </mrow>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+     </mtr>
+     <mtr>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mn>1</mn>
+      </mtd>
+      <mtd>
+       <mn>1</mn>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mrow>
+        <mo>-</mo>
+        <mn>1</mn>
+       </mrow>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mrow>
+        <mo>-</mo>
+        <mn>1</mn>
+       </mrow>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+     </mtr>
+     <mtr>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mn>1</mn>
+      </mtd>
+      <mtd>
+       <mn>1</mn>
+      </mtd>
+      <mtd>
+       <mn>1</mn>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mrow>
+        <mo>-</mo>
+        <mn>1</mn>
+       </mrow>
+      </mtd>
+     </mtr>
+     <mtr>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mn>0</mn>
+      </mtd>
+      <mtd>
+       <mn>1</mn>
+      </mtd>
+      <mtd>
+       <mn>1</mn>
+      </mtd>
+      <mtd>
+       <mn>1</mn>
+      </mtd>
+      <mtd>
+       <mn>1</mn>
+      </mtd>
+     </mtr>
+    </mtable>
+    <mo>)</mo>
+   </mrow>
+  </mrow>
+  <mo>}</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mrow>
+   <mi>Rank</mi>
+   <mo>[</mo>
+   <mi>y_</mi>
+   <mo>]</mo>
+  </mrow>
+  <mo>:=</mo>
+  <mrow>
+   <mrow>
+    <mi>Max</mi>
+    <mo>[</mo>
+    <mrow>
+     <mi>Dimensions</mi>
+     <mo>[</mo>
+     <mi>y</mi>
+     <mo>]</mo>
+    </mrow>
+    <mo>]</mo>
+   </mrow>
+   <mo>-</mo>
+   <mrow>
+    <mi>Length</mi>
+    <mo>[</mo>
+    <mrow>
+     <mi>NullSpace</mi>
+     <mo>[</mo>
+     <mi>y</mi>
+     <mo>]</mo>
+    </mrow>
+    <mo>]</mo>
+   </mrow>
+  </mrow>
+ </mrow>
+</math>
+</p>
+
+<p class="Input">
+ <img src="HTMLFiles/contisimpl3_4.gif" alt="contisimpl3_4.gif" width="87" height="40" style="vertical-align:middle" />
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mo>(</mo>
+  <mtable>
+   <mtr>
+    <mtd>
+     <mrow>
+      <mo>-</mo>
+      <mn>1</mn>
+     </mrow>
+    </mtd>
+    <mtd>
+     <mrow>
+      <mo>-</mo>
+      <mn>1</mn>
+     </mrow>
+    </mtd>
+    <mtd>
+     <mn>0</mn>
+    </mtd>
+    <mtd>
+     <mrow>
+      <mo>-</mo>
+      <mn>1</mn>
+     </mrow>
+    </mtd>
+    <mtd>
+     <mn>0</mn>
+    </mtd>
+    <mtd>
+     <mn>0</mn>
+    </mtd>
+   </mtr>
+   <mtr>
+    <mtd>
+     <mn>1</mn>
+    </mtd>
+    <mtd>
+     <mn>0</mn>
+    </mtd>
+    <mtd>
+     <mrow>
+      <mo>-</mo>
+      <mn>1</mn>
+     </mrow>
+    </mtd>
+    <mtd>
+     <mn>0</mn>
+    </mtd>
+    <mtd>
+     <mrow>
+      <mo>-</mo>
+      <mn>1</mn>
+     </mrow>
+    </mtd>
+    <mtd>
+     <mn>0</mn>
+    </mtd>
+   </mtr>
+   <mtr>
+    <mtd>
+     <mn>0</mn>
+    </mtd>
+    <mtd>
+     <mn>1</mn>
+    </mtd>
+    <mtd>
+     <mn>1</mn>
+    </mtd>
+    <mtd>
+     <mn>0</mn>
+    </mtd>
+    <mtd>
+     <mn>0</mn>
+    </mtd>
+    <mtd>
+     <mrow>
+      <mo>-</mo>
+      <mn>1</mn>
+     </mrow>
+    </mtd>
+   </mtr>
+   <mtr>
+    <mtd>
+     <mn>0</mn>
+    </mtd>
+    <mtd>
+     <mn>0</mn>
+    </mtd>
+    <mtd>
+     <mn>0</mn>
+    </mtd>
+    <mtd>
+     <mn>1</mn>
+    </mtd>
+    <mtd>
+     <mn>1</mn>
+    </mtd>
+    <mtd>
+     <mn>1</mn>
+    </mtd>
+   </mtr>
+  </mtable>
+  <mo>)</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mn>3</mn>
+</math>
+</p>
+
+<p class="Text">
+ Le nostre variabili
+</p>
+
+
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mi>vx</mi>
+  <mo>=</mo>
+  <mrow>
+   <mi>Table</mi>
+   <mo>[</mo>
+   <mrow>
+    <msub>
+     <mi>x</mi>
+     <mi>i</mi>
+    </msub>
+    <mo>,</mo>
+    <mrow>
+     <mo>{</mo>
+     <mrow>
+      <mi>i</mi>
+      <mo>,</mo>
+      <mrow>
+       <mi>Max</mi>
+       <mo>[</mo>
+       <mrow>
+        <mi>Dimensions</mi>
+        <mo>[</mo>
+        <mi>A</mi>
+        <mo>]</mo>
+       </mrow>
+       <mo>]</mo>
+      </mrow>
+     </mrow>
+     <mo>}</mo>
+    </mrow>
+   </mrow>
+   <mo>]</mo>
+  </mrow>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mo>{</mo>
+  <mrow>
+   <msub>
+    <mi>x</mi>
+    <mn>1</mn>
+   </msub>
+   <mo>,</mo>
+   <msub>
+    <mi>x</mi>
+    <mn>2</mn>
+   </msub>
+   <mo>,</mo>
+   <msub>
+    <mi>x</mi>
+    <mn>3</mn>
+   </msub>
+   <mo>,</mo>
+   <msub>
+    <mi>x</mi>
+    <mn>4</mn>
+   </msub>
+   <mo>,</mo>
+   <msub>
+    <mi>x</mi>
+    <mn>5</mn>
+   </msub>
+   <mo>,</mo>
+   <msub>
+    <mi>x</mi>
+    <mn>6</mn>
+   </msub>
+  </mrow>
+  <mo>}</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Text">
+ I termini noti
+</p>
+
+
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mi>k</mi>
+  <mo>=</mo>
+  <mrow>
+   <mi>Table</mi>
+   <mo>[</mo>
+   <mrow>
+    <msub>
+     <mi>b</mi>
+     <mi>i</mi>
+    </msub>
+    <mo>,</mo>
+    <mrow>
+     <mo>{</mo>
+     <mrow>
+      <mi>i</mi>
+      <mo>,</mo>
+      <mrow>
+       <mi>Min</mi>
+       <mo>[</mo>
+       <mrow>
+        <mi>Dimensions</mi>
+        <mo>[</mo>
+        <mi>A</mi>
+        <mo>]</mo>
+       </mrow>
+       <mo>]</mo>
+      </mrow>
+     </mrow>
+     <mo>}</mo>
+    </mrow>
+   </mrow>
+   <mo>]</mo>
+  </mrow>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mo>{</mo>
+  <mrow>
+   <msub>
+    <mi>b</mi>
+    <mn>1</mn>
+   </msub>
+   <mo>,</mo>
+   <msub>
+    <mi>b</mi>
+    <mn>2</mn>
+   </msub>
+   <mo>,</mo>
+   <msub>
+    <mi>b</mi>
+    <mn>3</mn>
+   </msub>
+   <mo>,</mo>
+   <msub>
+    <mi>b</mi>
+    <mn>4</mn>
+   </msub>
+  </mrow>
+  <mo>}</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Text">
+ Il sistema
+</p>
+
+
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mrow>
+   <mi>A</mi>
+   <mo>.</mo>
+   <mi>vx</mi>
+  </mrow>
+  <mo>&Equal;</mo>
+  <mi>k</mi>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mrow>
+   <mo>{</mo>
+   <mrow>
+    <mrow>
+     <mrow>
+      <mo>-</mo>
+      <msub>
+       <mi>x</mi>
+       <mn>1</mn>
+      </msub>
+     </mrow>
+     <mo>-</mo>
+     <msub>
+      <mi>x</mi>
+      <mn>2</mn>
+     </msub>
+     <mo>-</mo>
+     <msub>
+      <mi>x</mi>
+      <mn>4</mn>
+     </msub>
+    </mrow>
+    <mo>,</mo>
+    <mrow>
+     <msub>
+      <mi>x</mi>
+      <mn>1</mn>
+     </msub>
+     <mo>-</mo>
+     <msub>
+      <mi>x</mi>
+      <mn>3</mn>
+     </msub>
+     <mo>-</mo>
+     <msub>
+      <mi>x</mi>
+      <mn>5</mn>
+     </msub>
+    </mrow>
+    <mo>,</mo>
+    <mrow>
+     <msub>
+      <mi>x</mi>
+      <mn>2</mn>
+     </msub>
+     <mo>+</mo>
+     <msub>
+      <mi>x</mi>
+      <mn>3</mn>
+     </msub>
+     <mo>-</mo>
+     <msub>
+      <mi>x</mi>
+      <mn>6</mn>
+     </msub>
+    </mrow>
+    <mo>,</mo>
+    <mrow>
+     <msub>
+      <mi>x</mi>
+      <mn>4</mn>
+     </msub>
+     <mo>+</mo>
+     <msub>
+      <mi>x</mi>
+      <mn>5</mn>
+     </msub>
+     <mo>+</mo>
+     <msub>
+      <mi>x</mi>
+      <mn>6</mn>
+     </msub>
+    </mrow>
+   </mrow>
+   <mo>}</mo>
+  </mrow>
+  <mo>&Equal;</mo>
+  <mrow>
+   <mo>{</mo>
+   <mrow>
+    <msub>
+     <mi>b</mi>
+     <mn>1</mn>
+    </msub>
+    <mo>,</mo>
+    <msub>
+     <mi>b</mi>
+     <mn>2</mn>
+    </msub>
+    <mo>,</mo>
+    <msub>
+     <mi>b</mi>
+     <mn>3</mn>
+    </msub>
+    <mo>,</mo>
+    <msub>
+     <mi>b</mi>
+     <mn>4</mn>
+    </msub>
+   </mrow>
+   <mo>}</mo>
+  </mrow>
+ </mrow>
+</math>
+</p>
+
+<p class="Text">
+ La trasformazione lineare associata &egrave;:
+</p>
+
+
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mrow>
+   <mi>f</mi>
+   <mo>[</mo>
+   <mi>x_</mi>
+   <mo>]</mo>
+  </mrow>
+  <mo>:=</mo>
+  <mrow>
+   <mi>A</mi>
+   <mo>.</mo>
+   <mi>x</mi>
+  </mrow>
+ </mrow>
+</math>
+</p>
+
+<p class="Text">
+ Vogliamo risolvere il sistema f[x]==k
+</p>
+
+
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mi>MapThread</mi>
+  <mo>[</mo>
+  <mrow>
+   <mi>Equal</mi>
+   <mo>,</mo>
+   <mrow>
+    <mo>{</mo>
+    <mrow>
+     <mrow>
+      <mi>f</mi>
+      <mo>[</mo>
+      <mi>vx</mi>
+      <mo>]</mo>
+     </mrow>
+     <mo>,</mo>
+     <mi>k</mi>
+    </mrow>
+    <mo>}</mo>
+   </mrow>
+  </mrow>
+  <mo>]</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mo>{</mo>
+  <mrow>
+   <mrow>
+    <mrow>
+     <mrow>
+      <mo>-</mo>
+      <msub>
+       <mi>x</mi>
+       <mn>1</mn>
+      </msub>
+     </mrow>
+     <mo>-</mo>
+     <msub>
+      <mi>x</mi>
+      <mn>2</mn>
+     </msub>
+     <mo>-</mo>
+     <msub>
+      <mi>x</mi>
+      <mn>4</mn>
+     </msub>
+    </mrow>
+    <mo>&Equal;</mo>
+    <msub>
+     <mi>b</mi>
+     <mn>1</mn>
+    </msub>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mrow>
+     <msub>
+      <mi>x</mi>
+      <mn>1</mn>
+     </msub>
+     <mo>-</mo>
+     <msub>
+      <mi>x</mi>
+      <mn>3</mn>
+     </msub>
+     <mo>-</mo>
+     <msub>
+      <mi>x</mi>
+      <mn>5</mn>
+     </msub>
+    </mrow>
+    <mo>&Equal;</mo>
+    <msub>
+     <mi>b</mi>
+     <mn>2</mn>
+    </msub>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mrow>
+     <msub>
+      <mi>x</mi>
+      <mn>2</mn>
+     </msub>
+     <mo>+</mo>
+     <msub>
+      <mi>x</mi>
+      <mn>3</mn>
+     </msub>
+     <mo>-</mo>
+     <msub>
+      <mi>x</mi>
+      <mn>6</mn>
+     </msub>
+    </mrow>
+    <mo>&Equal;</mo>
+    <msub>
+     <mi>b</mi>
+     <mn>3</mn>
+    </msub>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mrow>
+     <msub>
+      <mi>x</mi>
+      <mn>4</mn>
+     </msub>
+     <mo>+</mo>
+     <msub>
+      <mi>x</mi>
+      <mn>5</mn>
+     </msub>
+     <mo>+</mo>
+     <msub>
+      <mi>x</mi>
+      <mn>6</mn>
+     </msub>
+    </mrow>
+    <mo>&Equal;</mo>
+    <msub>
+     <mi>b</mi>
+     <mn>4</mn>
+    </msub>
+   </mrow>
+  </mrow>
+  <mo>}</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Text">
+ Scegliamo per i termini noti dei valori numerici validi.
+</p>
+
+
+
+<p class="Input">
+ <img src="HTMLFiles/contisimpl3_5.gif" alt="contisimpl3_5.gif" width="235" height="40" style="vertical-align:middle" />
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mo>{</mo>
+  <mrow>
+   <mn>9.77231</mn>
+   <mo>,</mo>
+   <mn>2.37205</mn>
+   <mo>,</mo>
+   <mn>8.45161</mn>
+  </mrow>
+  <mo>}</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mo>{</mo>
+  <mrow>
+   <mn>9.77231</mn>
+   <mo>,</mo>
+   <mn>2.37205</mn>
+   <mo>,</mo>
+   <mn>8.45161</mn>
+   <mo>,</mo>
+   <mrow>
+    <mo>-</mo>
+    <mn>20.59597</mn>
+   </mrow>
+  </mrow>
+  <mo>}</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Text">
+ La soluzione particolare.
+</p>
+
+
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mi>xpart</mi>
+  <mo>=</mo>
+  <mrow>
+   <mi>LinearSolve</mi>
+   <mo>[</mo>
+   <mrow>
+    <mi>A</mi>
+    <mo>,</mo>
+    <mi>const</mi>
+   </mrow>
+   <mo>]</mo>
+  </mrow>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mo>{</mo>
+  <mrow>
+   <mrow>
+    <mo>-</mo>
+    <mn>1.8500649999999996</mn>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mo>-</mo>
+    <mn>0.3301750000000001</mn>
+   </mrow>
+   <mo>,</mo>
+   <mn>1.5198899999999995</mn>
+   <mo>,</mo>
+   <mrow>
+    <mo>-</mo>
+    <mn>7.592070000000002</mn>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mo>-</mo>
+    <mn>5.7420050000000025</mn>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mo>-</mo>
+    <mn>7.261895000000003</mn>
+   </mrow>
+  </mrow>
+  <mo>}</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Text">
+ Una base delo spazio soluzione del sistema omogeneo A.x==0
+</p>
+
+
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mi>MatrixForm</mi>
+  <mo>[</mo>
+  <mrow>
+   <mi>om</mi>
+   <mo>=</mo>
+   <mrow>
+    <mi>NullSpace</mi>
+    <mo>[</mo>
+    <mi>A</mi>
+    <mo>]</mo>
+   </mrow>
+  </mrow>
+  <mo>]</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mo>(</mo>
+  <mtable>
+   <mtr>
+    <mtd>
+     <mn>0</mn>
+    </mtd>
+    <mtd>
+     <mn>1</mn>
+    </mtd>
+    <mtd>
+     <mn>0</mn>
+    </mtd>
+    <mtd>
+     <mrow>
+      <mo>-</mo>
+      <mn>1</mn>
+     </mrow>
+    </mtd>
+    <mtd>
+     <mn>0</mn>
+    </mtd>
+    <mtd>
+     <mn>1</mn>
+    </mtd>
+   </mtr>
+   <mtr>
+    <mtd>
+     <mn>1</mn>
+    </mtd>
+    <mtd>
+     <mn>0</mn>
+    </mtd>
+    <mtd>
+     <mn>0</mn>
+    </mtd>
+    <mtd>
+     <mrow>
+      <mo>-</mo>
+      <mn>1</mn>
+     </mrow>
+    </mtd>
+    <mtd>
+     <mn>1</mn>
+    </mtd>
+    <mtd>
+     <mn>0</mn>
+    </mtd>
+   </mtr>
+   <mtr>
+    <mtd>
+     <mn>1</mn>
+    </mtd>
+    <mtd>
+     <mrow>
+      <mo>-</mo>
+      <mn>1</mn>
+     </mrow>
+    </mtd>
+    <mtd>
+     <mn>1</mn>
+    </mtd>
+    <mtd>
+     <mn>0</mn>
+    </mtd>
+    <mtd>
+     <mn>0</mn>
+    </mtd>
+    <mtd>
+     <mn>0</mn>
+    </mtd>
+   </mtr>
+  </mtable>
+  <mo>)</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Text">
+ La soluzione generale &egrave; data da quella paricolare sommata agli elementi della omogenea pesati da N coefficienti
+</p>
+
+
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mi>xgen</mi>
+  <mo>=</mo>
+  <mrow>
+   <mi>xpart</mi>
+   <mo>+</mo>
+   <mrow>
+    <mi>Plus</mi>
+    <mo>@@</mo>
+    <mrow>
+     <mi>Table</mi>
+     <mo>[</mo>
+     <mrow>
+      <mrow>
+       <mrow>
+        <mi>c</mi>
+        <mo>[</mo>
+        <mi>i</mi>
+        <mo>]</mo>
+       </mrow>
+       <mo>&middot;</mo>
+       <mrow>
+        <mi>om</mi>
+        <mo>&LeftDoubleBracket;</mo>
+        <mi>i</mi>
+        <mo>&RightDoubleBracket;</mo>
+       </mrow>
+      </mrow>
+      <mo>,</mo>
+      <mrow>
+       <mo>{</mo>
+       <mrow>
+        <mi>i</mi>
+        <mo>,</mo>
+        <mrow>
+         <mi>Length</mi>
+         <mo>[</mo>
+         <mi>om</mi>
+         <mo>]</mo>
+        </mrow>
+       </mrow>
+       <mo>}</mo>
+      </mrow>
+     </mrow>
+     <mo>]</mo>
+    </mrow>
+   </mrow>
+  </mrow>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mo>{</mo>
+  <mrow>
+   <mrow>
+    <mrow>
+     <mo>-</mo>
+     <mn>1.8500649999999996</mn>
+    </mrow>
+    <mo>+</mo>
+    <mrow>
+     <mi>c</mi>
+     <mo>[</mo>
+     <mn>2</mn>
+     <mo>]</mo>
+    </mrow>
+    <mo>+</mo>
+    <mrow>
+     <mi>c</mi>
+     <mo>[</mo>
+     <mn>3</mn>
+     <mo>]</mo>
+    </mrow>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mrow>
+     <mo>-</mo>
+     <mn>0.3301750000000001</mn>
+    </mrow>
+    <mo>+</mo>
+    <mrow>
+     <mi>c</mi>
+     <mo>[</mo>
+     <mn>1</mn>
+     <mo>]</mo>
+    </mrow>
+    <mo>-</mo>
+    <mrow>
+     <mi>c</mi>
+     <mo>[</mo>
+     <mn>3</mn>
+     <mo>]</mo>
+    </mrow>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mn>1.5198899999999995</mn>
+    <mtext>&VeryThinSpace;</mtext>
+    <mo>+</mo>
+    <mrow>
+     <mi>c</mi>
+     <mo>[</mo>
+     <mn>3</mn>
+     <mo>]</mo>
+    </mrow>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mrow>
+     <mo>-</mo>
+     <mn>7.592070000000002</mn>
+    </mrow>
+    <mo>-</mo>
+    <mrow>
+     <mi>c</mi>
+     <mo>[</mo>
+     <mn>1</mn>
+     <mo>]</mo>
+    </mrow>
+    <mo>-</mo>
+    <mrow>
+     <mi>c</mi>
+     <mo>[</mo>
+     <mn>2</mn>
+     <mo>]</mo>
+    </mrow>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mrow>
+     <mo>-</mo>
+     <mn>5.7420050000000025</mn>
+    </mrow>
+    <mo>+</mo>
+    <mrow>
+     <mi>c</mi>
+     <mo>[</mo>
+     <mn>2</mn>
+     <mo>]</mo>
+    </mrow>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mrow>
+     <mo>-</mo>
+     <mn>7.261895000000003</mn>
+    </mrow>
+    <mo>+</mo>
+    <mrow>
+     <mi>c</mi>
+     <mo>[</mo>
+     <mn>1</mn>
+     <mo>]</mo>
+    </mrow>
+   </mrow>
+  </mrow>
+  <mo>}</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Text">
+ per il calcolo numerico occorre calare nel particolare: <br />N=4
+</p>
+
+
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mi>xgen</mi>
+  <mo>=</mo>
+  <mrow>
+   <mi>xpart</mi>
+   <mo>+</mo>
+   <mrow>
+    <mi>x</mi>
+    <mo>&middot;</mo>
+    <mrow>
+     <mi>om</mi>
+     <mo>&LeftDoubleBracket;</mo>
+     <mn>1</mn>
+     <mo>&RightDoubleBracket;</mo>
+    </mrow>
+   </mrow>
+   <mo>+</mo>
+   <mrow>
+    <mi>y</mi>
+    <mo>&middot;</mo>
+    <mrow>
+     <mi>om</mi>
+     <mo>&LeftDoubleBracket;</mo>
+     <mn>2</mn>
+     <mo>&RightDoubleBracket;</mo>
+    </mrow>
+   </mrow>
+   <mo>+</mo>
+   <mrow>
+    <mi>z</mi>
+    <mo>&middot;</mo>
+    <mrow>
+     <mi>om</mi>
+     <mo>&LeftDoubleBracket;</mo>
+     <mn>3</mn>
+     <mo>&RightDoubleBracket;</mo>
+    </mrow>
+   </mrow>
+  </mrow>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mo>{</mo>
+  <mrow>
+   <mrow>
+    <mrow>
+     <mo>-</mo>
+     <mn>1.8500649999999996</mn>
+    </mrow>
+    <mo>+</mo>
+    <mi>y</mi>
+    <mo>+</mo>
+    <mi>z</mi>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mrow>
+     <mo>-</mo>
+     <mn>0.3301750000000001</mn>
+    </mrow>
+    <mo>+</mo>
+    <mi>x</mi>
+    <mo>-</mo>
+    <mi>z</mi>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mn>1.5198899999999995</mn>
+    <mtext>&VeryThinSpace;</mtext>
+    <mo>+</mo>
+    <mi>z</mi>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mrow>
+     <mo>-</mo>
+     <mn>7.592070000000002</mn>
+    </mrow>
+    <mo>-</mo>
+    <mi>x</mi>
+    <mo>-</mo>
+    <mi>y</mi>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mrow>
+     <mo>-</mo>
+     <mn>5.7420050000000025</mn>
+    </mrow>
+    <mo>+</mo>
+    <mi>y</mi>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mrow>
+     <mo>-</mo>
+     <mn>7.261895000000003</mn>
+    </mrow>
+    <mo>+</mo>
+    <mi>x</mi>
+   </mrow>
+  </mrow>
+  <mo>}</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mrow>
+   <mi>modulo</mi>
+   <mo>[</mo>
+   <mi>x_</mi>
+   <mo>]</mo>
+  </mrow>
+  <mo>:=</mo>
+  <msqrt>
+   <mrow>
+    <mi>Plus</mi>
+    <mo>@@</mo>
+    <mrow>
+     <mrow>
+      <mo>(</mo>
+      <mrow>
+       <msup>
+        <mi>#1</mi>
+        <mn>2</mn>
+       </msup>
+       <mo>&amp;</mo>
+      </mrow>
+      <mo>)</mo>
+     </mrow>
+     <mo>/@</mo>
+     <mi>x</mi>
+    </mrow>
+   </mrow>
+  </msqrt>
+ </mrow>
+</math>
+</p>
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mi>FindMinimum</mi>
+  <mo>[</mo>
+  <mrow>
+   <mrow>
+    <mi>Plus</mi>
+    <mo>@@</mo>
+    <mrow>
+     <mrow>
+      <mo>(</mo>
+      <mrow>
+       <msup>
+        <mi>#1</mi>
+        <mn>2</mn>
+       </msup>
+       <mo>&amp;</mo>
+      </mrow>
+      <mo>)</mo>
+     </mrow>
+     <mo>/@</mo>
+     <mi>xgen</mi>
+    </mrow>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mo>{</mo>
+    <mrow>
+     <mi>x</mi>
+     <mo>,</mo>
+     <mrow>
+      <mo>-</mo>
+      <mn>7.</mn>
+     </mrow>
+    </mrow>
+    <mo>}</mo>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mo>{</mo>
+    <mrow>
+     <mi>y</mi>
+     <mo>,</mo>
+     <mrow>
+      <mo>-</mo>
+      <mn>5.</mn>
+     </mrow>
+    </mrow>
+    <mo>}</mo>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mo>{</mo>
+    <mrow>
+     <mi>z</mi>
+     <mo>,</mo>
+     <mn>1.</mn>
+    </mrow>
+    <mo>}</mo>
+   </mrow>
+  </mrow>
+  <mo>]</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mo>{</mo>
+  <mrow>
+   <mn>149.18708894290012</mn>
+   <mo>,</mo>
+   <mrow>
+    <mo>{</mo>
+    <mrow>
+     <mrow>
+      <mi>x</mi>
+      <mo>&rightarrow;</mo>
+      <mrow>
+       <mn>8.881784197001252</mn>
+       <mo>&times;</mo>
+       <msup>
+        <mn>10</mn>
+        <mrow>
+         <mo>-</mo>
+         <mn>16</mn>
+        </mrow>
+       </msup>
+      </mrow>
+     </mrow>
+     <mo>,</mo>
+     <mrow>
+      <mi>y</mi>
+      <mo>&rightarrow;</mo>
+      <mrow>
+       <mn>8.881784197001252</mn>
+       <mo>&times;</mo>
+       <msup>
+        <mn>10</mn>
+        <mrow>
+         <mo>-</mo>
+         <mn>16</mn>
+        </mrow>
+       </msup>
+      </mrow>
+     </mrow>
+     <mo>,</mo>
+     <mrow>
+      <mi>z</mi>
+      <mo>&rightarrow;</mo>
+      <mn>0.</mn>
+     </mrow>
+    </mrow>
+    <mo>}</mo>
+   </mrow>
+  </mrow>
+  <mo>}</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mi>f1</mi>
+  <mo>=</mo>
+  <mrow>
+   <mi>Expand</mi>
+   <mo>[</mo>
+   <mrow>
+    <mi>Plus</mi>
+    <mo>@@</mo>
+    <mrow>
+     <mrow>
+      <mo>(</mo>
+      <mrow>
+       <msup>
+        <mi>#1</mi>
+        <mn>2</mn>
+       </msup>
+       <mo>&amp;</mo>
+      </mrow>
+      <mo>)</mo>
+     </mrow>
+     <mo>/@</mo>
+     <mi>xgen</mi>
+    </mrow>
+   </mrow>
+   <mo>]</mo>
+  </mrow>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mn>35.84481090782994</mn>
+  <mtext>&VeryThinSpace;</mtext>
+  <mo>-</mo>
+  <mrow>
+   <mrow>
+    <mn>8.881784197001252</mn>
+    <mo>&times;</mo>
+    <msup>
+     <mn>10</mn>
+     <mrow>
+      <mo>-</mo>
+      <mn>16</mn>
+     </mrow>
+    </msup>
+   </mrow>
+   <mtext> </mtext>
+   <mi>x</mi>
+  </mrow>
+  <mo>+</mo>
+  <mrow>
+   <mn>3</mn>
+   <mo>&middot;</mo>
+   <msup>
+    <mi>x</mi>
+    <mn>2</mn>
+   </msup>
+  </mrow>
+  <mo>-</mo>
+  <mrow>
+   <mrow>
+    <mn>2.220446049250313</mn>
+    <mo>&times;</mo>
+    <msup>
+     <mn>10</mn>
+     <mrow>
+      <mo>-</mo>
+      <mn>16</mn>
+     </mrow>
+    </msup>
+   </mrow>
+   <mtext> </mtext>
+   <mi>y</mi>
+  </mrow>
+  <mo>+</mo>
+  <mrow>
+   <mn>2</mn>
+   <mo>&middot;</mo>
+   <mi>x</mi>
+   <mo>&middot;</mo>
+   <mi>y</mi>
+  </mrow>
+  <mo>+</mo>
+  <mrow>
+   <mn>3</mn>
+   <mo>&middot;</mo>
+   <msup>
+    <mi>y</mi>
+    <mn>2</mn>
+   </msup>
+  </mrow>
+  <mo>+</mo>
+  <mrow>
+   <mrow>
+    <mn>1.110223024625156</mn>
+    <mo>&times;</mo>
+    <msup>
+     <mn>10</mn>
+     <mrow>
+      <mo>-</mo>
+      <mn>15</mn>
+     </mrow>
+    </msup>
+   </mrow>
+   <mtext> </mtext>
+   <mi>z</mi>
+  </mrow>
+  <mo>-</mo>
+  <mrow>
+   <mn>2</mn>
+   <mo>&middot;</mo>
+   <mi>x</mi>
+   <mo>&middot;</mo>
+   <mi>z</mi>
+  </mrow>
+  <mo>+</mo>
+  <mrow>
+   <mn>2</mn>
+   <mo>&middot;</mo>
+   <mi>y</mi>
+   <mo>&middot;</mo>
+   <mi>z</mi>
+  </mrow>
+  <mo>+</mo>
+  <mrow>
+   <mn>3</mn>
+   <mo>&middot;</mo>
+   <msup>
+    <mi>z</mi>
+    <mn>2</mn>
+   </msup>
+  </mrow>
+ </mrow>
+</math>
+</p>
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mi>Solve</mi>
+  <mo>[</mo>
+  <mrow>
+   <mo>{</mo>
+   <mrow>
+    <mrow>
+     <mrow>
+      <msub>
+       <mo>&PartialD;</mo>
+       <mi>x</mi>
+      </msub>
+      <mi>f1</mi>
+     </mrow>
+     <mo>&Equal;</mo>
+     <mn>0</mn>
+    </mrow>
+    <mo>,</mo>
+    <mrow>
+     <mrow>
+      <msub>
+       <mo>&PartialD;</mo>
+       <mi>y</mi>
+      </msub>
+      <mi>f1</mi>
+     </mrow>
+     <mo>&Equal;</mo>
+     <mn>0</mn>
+    </mrow>
+    <mo>,</mo>
+    <mrow>
+     <mrow>
+      <msub>
+       <mo>&PartialD;</mo>
+       <mi>z</mi>
+      </msub>
+      <mi>f1</mi>
+     </mrow>
+     <mo>&Equal;</mo>
+     <mn>0</mn>
+    </mrow>
+   </mrow>
+   <mo>}</mo>
+  </mrow>
+  <mo>]</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mo>{</mo>
+  <mrow>
+   <mo>{</mo>
+   <mrow>
+    <mrow>
+     <mi>x</mi>
+     <mo>&rightarrow;</mo>
+     <mrow>
+      <mn>5.551115123125784</mn>
+      <mo>&times;</mo>
+      <msup>
+       <mn>10</mn>
+       <mrow>
+        <mo>-</mo>
+        <mn>17</mn>
+       </mrow>
+      </msup>
+     </mrow>
+    </mrow>
+    <mo>,</mo>
+    <mrow>
+     <mi>y</mi>
+     <mo>&rightarrow;</mo>
+     <mrow>
+      <mn>8.326672684688672</mn>
+      <mo>&times;</mo>
+      <msup>
+       <mn>10</mn>
+       <mrow>
+        <mo>-</mo>
+        <mn>17</mn>
+       </mrow>
+      </msup>
+     </mrow>
+    </mrow>
+    <mo>,</mo>
+    <mrow>
+     <mi>z</mi>
+     <mo>&rightarrow;</mo>
+     <mrow>
+      <mo>-</mo>
+      <mrow>
+       <mn>1.942890293094024</mn>
+       <mo>&times;</mo>
+       <msup>
+        <mn>10</mn>
+        <mrow>
+         <mo>-</mo>
+         <mn>16</mn>
+        </mrow>
+       </msup>
+      </mrow>
+     </mrow>
+    </mrow>
+   </mrow>
+   <mo>}</mo>
+  </mrow>
+  <mo>}</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Text">
+ N=5:
+</p>
+
+
+
+<p class="Input">
+ <img src="HTMLFiles/contisimpl3_6.gif" alt="contisimpl3_6.gif" width="288" height="83" style="vertical-align:middle" />
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mo>{</mo>
+  <mrow>
+   <mrow>
+    <mo>-</mo>
+    <mn>1.4302492266043354</mn>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mo>-</mo>
+    <mn>0.8248136238026167</mn>
+   </mrow>
+   <mo>,</mo>
+   <mn>0.6054356028017185</mn>
+   <mo>,</mo>
+   <mn>0.08835404268887555</mn>
+   <mo>,</mo>
+   <mn>1.518603269293213</mn>
+   <mo>,</mo>
+   <mn>0.9131676664914946</mn>
+   <mo>,</mo>
+   <mrow>
+    <mo>-</mo>
+    <mn>5.986717275647961</mn>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mo>-</mo>
+    <mn>4.556468049043624</mn>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mo>-</mo>
+    <mn>5.161903651845343</mn>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mo>-</mo>
+    <mn>6.075071318336837</mn>
+   </mrow>
+  </mrow>
+  <mo>}</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mo>{</mo>
+  <mrow>
+   <mrow>
+    <mrow>
+     <mo>-</mo>
+     <mn>1.4302492266043354</mn>
+    </mrow>
+    <mo>+</mo>
+    <mi>w</mi>
+    <mo>+</mo>
+    <mi>z</mi>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mrow>
+     <mo>-</mo>
+     <mn>0.8248136238026167</mn>
+    </mrow>
+    <mo>+</mo>
+    <mi>v</mi>
+    <mo>+</mo>
+    <mi>y</mi>
+   </mrow>
+   <mo>,</mo>
+   <mn>0.6054356028017185</mn>
+   <mo>,</mo>
+   <mrow>
+    <mn>0.08835404268887555</mn>
+    <mtext>&VeryThinSpace;</mtext>
+    <mo>-</mo>
+    <mi>v</mi>
+    <mo>-</mo>
+    <mi>w</mi>
+    <mo>+</mo>
+    <mi>x</mi>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mn>1.518603269293213</mn>
+    <mtext>&VeryThinSpace;</mtext>
+    <mo>+</mo>
+    <mi>w</mi>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mn>0.9131676664914946</mn>
+    <mtext>&VeryThinSpace;</mtext>
+    <mo>+</mo>
+    <mi>v</mi>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mrow>
+     <mo>-</mo>
+     <mn>5.986717275647961</mn>
+    </mrow>
+    <mo>-</mo>
+    <mi>x</mi>
+    <mo>-</mo>
+    <mi>y</mi>
+    <mo>-</mo>
+    <mi>z</mi>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mrow>
+     <mo>-</mo>
+     <mn>4.556468049043624</mn>
+    </mrow>
+    <mo>+</mo>
+    <mi>z</mi>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mrow>
+     <mo>-</mo>
+     <mn>5.161903651845343</mn>
+    </mrow>
+    <mo>+</mo>
+    <mi>y</mi>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mrow>
+     <mo>-</mo>
+     <mn>6.075071318336837</mn>
+    </mrow>
+    <mo>+</mo>
+    <mi>x</mi>
+   </mrow>
+  </mrow>
+  <mo>}</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mi>FindMinimum</mi>
+  <mo>[</mo>
+  <mrow>
+   <mrow>
+    <mi>Plus</mi>
+    <mo>@@</mo>
+    <mrow>
+     <mrow>
+      <mo>(</mo>
+      <mrow>
+       <msup>
+        <mi>#1</mi>
+        <mn>2</mn>
+       </msup>
+       <mo>&amp;</mo>
+      </mrow>
+      <mo>)</mo>
+     </mrow>
+     <mo>/@</mo>
+     <mi>xgen</mi>
+    </mrow>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mo>{</mo>
+    <mrow>
+     <mi>x</mi>
+     <mo>,</mo>
+     <mn>0.</mn>
+    </mrow>
+    <mo>}</mo>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mo>{</mo>
+    <mrow>
+     <mi>y</mi>
+     <mo>,</mo>
+     <mn>0.</mn>
+    </mrow>
+    <mo>}</mo>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mo>{</mo>
+    <mrow>
+     <mi>z</mi>
+     <mo>,</mo>
+     <mn>0.</mn>
+    </mrow>
+    <mo>}</mo>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mo>{</mo>
+    <mrow>
+     <mi>v</mi>
+     <mo>,</mo>
+     <mn>0.</mn>
+    </mrow>
+    <mo>}</mo>
+   </mrow>
+   <mo>,</mo>
+   <mrow>
+    <mo>{</mo>
+    <mrow>
+     <mi>w</mi>
+     <mo>,</mo>
+     <mn>0.</mn>
+    </mrow>
+    <mo>}</mo>
+   </mrow>
+  </mrow>
+  <mo>]</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mo>{</mo>
+  <mrow>
+   <mn>126.39424580115593</mn>
+   <mo>,</mo>
+   <mrow>
+    <mo>{</mo>
+    <mrow>
+     <mrow>
+      <mi>x</mi>
+      <mo>&rightarrow;</mo>
+      <mn>0.</mn>
+     </mrow>
+     <mo>,</mo>
+     <mrow>
+      <mi>y</mi>
+      <mo>&rightarrow;</mo>
+      <mn>0.</mn>
+     </mrow>
+     <mo>,</mo>
+     <mrow>
+      <mi>z</mi>
+      <mo>&rightarrow;</mo>
+      <mn>0.</mn>
+     </mrow>
+     <mo>,</mo>
+     <mrow>
+      <mi>v</mi>
+      <mo>&rightarrow;</mo>
+      <mn>0.</mn>
+     </mrow>
+     <mo>,</mo>
+     <mrow>
+      <mi>w</mi>
+      <mo>&rightarrow;</mo>
+      <mn>0.</mn>
+     </mrow>
+    </mrow>
+    <mo>}</mo>
+   </mrow>
+  </mrow>
+  <mo>}</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mi>f1</mi>
+  <mo>=</mo>
+  <mrow>
+   <mi>Expand</mi>
+   <mo>[</mo>
+   <mrow>
+    <mi>Plus</mi>
+    <mo>@@</mo>
+    <mrow>
+     <mrow>
+      <mo>(</mo>
+      <mrow>
+       <msup>
+        <mi>#1</mi>
+        <mn>2</mn>
+       </msup>
+       <mo>&amp;</mo>
+      </mrow>
+      <mo>)</mo>
+     </mrow>
+     <mo>/@</mo>
+     <mi>xgen</mi>
+    </mrow>
+   </mrow>
+   <mo>]</mo>
+  </mrow>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mn>126.39424580115593</mn>
+  <mtext>&VeryThinSpace;</mtext>
+  <mo>+</mo>
+  <mrow>
+   <mrow>
+    <mn>4.662936703425657</mn>
+    <mo>&times;</mo>
+    <msup>
+     <mn>10</mn>
+     <mrow>
+      <mo>-</mo>
+      <mn>15</mn>
+     </mrow>
+    </msup>
+   </mrow>
+   <mtext> </mtext>
+   <mi>v</mi>
+  </mrow>
+  <mo>+</mo>
+  <mrow>
+   <mn>3</mn>
+   <mo>&middot;</mo>
+   <msup>
+    <mi>v</mi>
+    <mn>2</mn>
+   </msup>
+  </mrow>
+  <mo>+</mo>
+  <mrow>
+   <mrow>
+    <mn>3.996802888650563</mn>
+    <mo>&times;</mo>
+    <msup>
+     <mn>10</mn>
+     <mrow>
+      <mo>-</mo>
+      <mn>15</mn>
+     </mrow>
+    </msup>
+   </mrow>
+   <mtext> </mtext>
+   <mi>w</mi>
+  </mrow>
+  <mo>+</mo>
+  <mrow>
+   <mn>2</mn>
+   <mo>&middot;</mo>
+   <mi>v</mi>
+   <mo>&middot;</mo>
+   <mi>w</mi>
+  </mrow>
+  <mo>+</mo>
+  <mrow>
+   <mn>3</mn>
+   <mo>&middot;</mo>
+   <msup>
+    <mi>w</mi>
+    <mn>2</mn>
+   </msup>
+  </mrow>
+  <mo>-</mo>
+  <mrow>
+   <mrow>
+    <mn>1.77635683940025</mn>
+    <mo>&times;</mo>
+    <msup>
+     <mn>10</mn>
+     <mrow>
+      <mo>-</mo>
+      <mn>15</mn>
+     </mrow>
+    </msup>
+   </mrow>
+   <mtext> </mtext>
+   <mi>x</mi>
+  </mrow>
+  <mo>-</mo>
+  <mrow>
+   <mn>2</mn>
+   <mo>&middot;</mo>
+   <mi>v</mi>
+   <mo>&middot;</mo>
+   <mi>x</mi>
+  </mrow>
+  <mo>-</mo>
+  <mrow>
+   <mn>2</mn>
+   <mo>&middot;</mo>
+   <mi>w</mi>
+   <mo>&middot;</mo>
+   <mi>x</mi>
+  </mrow>
+  <mo>+</mo>
+  <mrow>
+   <mn>3</mn>
+   <mo>&middot;</mo>
+   <msup>
+    <mi>x</mi>
+    <mn>2</mn>
+   </msup>
+  </mrow>
+  <mo>+</mo>
+  <mrow>
+   <mrow>
+    <mn>3.552713678800501</mn>
+    <mo>&times;</mo>
+    <msup>
+     <mn>10</mn>
+     <mrow>
+      <mo>-</mo>
+      <mn>15</mn>
+     </mrow>
+    </msup>
+   </mrow>
+   <mtext> </mtext>
+   <mi>y</mi>
+  </mrow>
+  <mo>+</mo>
+  <mrow>
+   <mn>2</mn>
+   <mo>&middot;</mo>
+   <mi>v</mi>
+   <mo>&middot;</mo>
+   <mi>y</mi>
+  </mrow>
+  <mo>+</mo>
+  <mrow>
+   <mn>2</mn>
+   <mo>&middot;</mo>
+   <mi>x</mi>
+   <mo>&middot;</mo>
+   <mi>y</mi>
+  </mrow>
+  <mo>+</mo>
+  <mrow>
+   <mn>3</mn>
+   <mo>&middot;</mo>
+   <msup>
+    <mi>y</mi>
+    <mn>2</mn>
+   </msup>
+  </mrow>
+  <mo>+</mo>
+  <mrow>
+   <mrow>
+    <mn>3.552713678800501</mn>
+    <mo>&times;</mo>
+    <msup>
+     <mn>10</mn>
+     <mrow>
+      <mo>-</mo>
+      <mn>15</mn>
+     </mrow>
+    </msup>
+   </mrow>
+   <mtext> </mtext>
+   <mi>z</mi>
+  </mrow>
+  <mo>+</mo>
+  <mrow>
+   <mn>2</mn>
+   <mo>&middot;</mo>
+   <mi>w</mi>
+   <mo>&middot;</mo>
+   <mi>z</mi>
+  </mrow>
+  <mo>+</mo>
+  <mrow>
+   <mn>2</mn>
+   <mo>&middot;</mo>
+   <mi>x</mi>
+   <mo>&middot;</mo>
+   <mi>z</mi>
+  </mrow>
+  <mo>+</mo>
+  <mrow>
+   <mn>2</mn>
+   <mo>&middot;</mo>
+   <mi>y</mi>
+   <mo>&middot;</mo>
+   <mi>z</mi>
+  </mrow>
+  <mo>+</mo>
+  <mrow>
+   <mn>3</mn>
+   <mo>&middot;</mo>
+   <msup>
+    <mi>z</mi>
+    <mn>2</mn>
+   </msup>
+  </mrow>
+ </mrow>
+</math>
+</p>
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mi>Solve</mi>
+  <mo>[</mo>
+  <mrow>
+   <mo>{</mo>
+   <mrow>
+    <mrow>
+     <mrow>
+      <msub>
+       <mo>&PartialD;</mo>
+       <mi>x</mi>
+      </msub>
+      <mi>f1</mi>
+     </mrow>
+     <mo>&Equal;</mo>
+     <mn>0</mn>
+    </mrow>
+    <mo>,</mo>
+    <mrow>
+     <mrow>
+      <msub>
+       <mo>&PartialD;</mo>
+       <mi>y</mi>
+      </msub>
+      <mi>f1</mi>
+     </mrow>
+     <mo>&Equal;</mo>
+     <mn>0</mn>
+    </mrow>
+    <mo>,</mo>
+    <mrow>
+     <mrow>
+      <msub>
+       <mo>&PartialD;</mo>
+       <mi>z</mi>
+      </msub>
+      <mi>f1</mi>
+     </mrow>
+     <mo>&Equal;</mo>
+     <mn>0</mn>
+    </mrow>
+    <mo>,</mo>
+    <mrow>
+     <mrow>
+      <msub>
+       <mo>&PartialD;</mo>
+       <mi>v</mi>
+      </msub>
+      <mi>f1</mi>
+     </mrow>
+     <mo>&Equal;</mo>
+     <mn>0</mn>
+    </mrow>
+    <mo>,</mo>
+    <mrow>
+     <mrow>
+      <msub>
+       <mo>&PartialD;</mo>
+       <mi>w</mi>
+      </msub>
+      <mi>f1</mi>
+     </mrow>
+     <mo>&Equal;</mo>
+     <mn>0</mn>
+    </mrow>
+   </mrow>
+   <mo>}</mo>
+  </mrow>
+  <mo>]</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mo>{</mo>
+  <mrow>
+   <mo>{</mo>
+   <mrow>
+    <mrow>
+     <mi>v</mi>
+     <mo>&rightarrow;</mo>
+     <mrow>
+      <mo>-</mo>
+      <mrow>
+       <mn>4.440892098500626</mn>
+       <mo>&times;</mo>
+       <msup>
+        <mn>10</mn>
+        <mrow>
+         <mo>-</mo>
+         <mn>16</mn>
+        </mrow>
+       </msup>
+      </mrow>
+     </mrow>
+    </mrow>
+    <mo>,</mo>
+    <mrow>
+     <mi>w</mi>
+     <mo>&rightarrow;</mo>
+     <mrow>
+      <mo>-</mo>
+      <mrow>
+       <mn>2.220446049250314</mn>
+       <mo>&times;</mo>
+       <msup>
+        <mn>10</mn>
+        <mrow>
+         <mo>-</mo>
+         <mn>16</mn>
+        </mrow>
+       </msup>
+      </mrow>
+     </mrow>
+    </mrow>
+    <mo>,</mo>
+    <mrow>
+     <mi>x</mi>
+     <mo>&rightarrow;</mo>
+     <mrow>
+      <mn>3.774758283725531</mn>
+      <mo>&times;</mo>
+      <msup>
+       <mn>10</mn>
+       <mrow>
+        <mo>-</mo>
+        <mn>16</mn>
+       </mrow>
+      </msup>
+     </mrow>
+    </mrow>
+    <mo>,</mo>
+    <mrow>
+     <mi>y</mi>
+     <mo>&rightarrow;</mo>
+     <mrow>
+      <mo>-</mo>
+      <mrow>
+       <mn>3.996802888650564</mn>
+       <mo>&times;</mo>
+       <msup>
+        <mn>10</mn>
+        <mrow>
+         <mo>-</mo>
+         <mn>16</mn>
+        </mrow>
+       </msup>
+      </mrow>
+     </mrow>
+    </mrow>
+    <mo>,</mo>
+    <mrow>
+     <mi>z</mi>
+     <mo>&rightarrow;</mo>
+     <mrow>
+      <mo>-</mo>
+      <mrow>
+       <mn>5.10702591327572</mn>
+       <mo>&times;</mo>
+       <msup>
+        <mn>10</mn>
+        <mrow>
+         <mo>-</mo>
+         <mn>16</mn>
+        </mrow>
+       </msup>
+      </mrow>
+     </mrow>
+    </mrow>
+   </mrow>
+   <mo>}</mo>
+  </mrow>
+  <mo>}</mo>
+ </mrow>
+</math>
+</p>
+
+<p class="Input">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mrow>
+   <msub>
+    <mo>&PartialD;</mo>
+    <mi>x</mi>
+   </msub>
+   <mi>f1</mi>
+  </mrow>
+  <mo>&Equal;</mo>
+  <mn>0</mn>
+ </mrow>
+</math>
+</p>
+
+<p class="Output">
+ <math xmlns='http://www.w3.org/1998/Math/MathML'>
+ <mrow>
+  <mrow>
+   <mrow>
+    <mo>-</mo>
+    <mrow>
+     <mn>1.77635683940025</mn>
+     <mo>&times;</mo>
+     <msup>
+      <mn>10</mn>
+      <mrow>
+       <mo>-</mo>
+       <mn>15</mn>
+      </mrow>
+     </msup>
+    </mrow>
+   </mrow>
+   <mo>-</mo>
+   <mrow>
+    <mn>2</mn>
+    <mo>&middot;</mo>
+    <mi>v</mi>
+   </mrow>
+   <mo>-</mo>
+   <mrow>
+    <mn>2</mn>
+    <mo>&middot;</mo>
+    <mi>w</mi>
+   </mrow>
+   <mo>+</mo>
+   <mrow>
+    <mn>6</mn>
+    <mo>&middot;</mo>
+    <mi>x</mi>
+   </mrow>
+   <mo>+</mo>
+   <mrow>
+    <mn>2</mn>
+    <mo>&middot;</mo>
+    <mi>y</mi>
+   </mrow>
+   <mo>+</mo>
+   <mrow>
+    <mn>2</mn>
+    <mo>&middot;</mo>
+    <mi>z</mi>
+   </mrow>
+  </mrow>
+  <mo>&Equal;</mo>
+  <mn>0</mn>
+ </mrow>
+</math>
+</p>
+
+<p class="Section">
+ Conclusioni
+</p>
+
+
+
+<p class="Text">
+ Unicit&agrave;:<br />&nbsp;&nbsp;Trattandosi di variet&agrave; lineare, minimizzare un vettore che la descrive &egrave; un problema banale risolvibile con gli strumenti dell'algebra lineare. La soluzione esiste ed &egrave; unica.<br />&nbsp;&nbsp;Il modulo del vettore &egrave; descritto da una conica (in N (N-1)/2 dimensioni), quindi il minimo se esiste &egrave; unico. Imponendo che il gradiente sia nullo si ottine un sistema di facile soluzione.
+</p>
+
+
+
+
+
+
+
+<!-- // *** Barra di navigazione - inizio *** // -->
+<hr align="center" width="100%">
+<center>
+<table class="navbar">
+  <tbody>
+    <tr>
+      <td><a href="../../index.html">HOME</a></td>
+      <td><a href="../../Personal/personal.html">PERSONAL</a></td>
+      <td><a href="../../Projects/projects.html">PROJECTS</a></td>
+      <td>LINKS</td>
+      <td><a href="mailto:eziogale@libero.it">E-MAIL</a></td>
+    </tr>
+  </tbody>
+</table>
+</center>
+<hr align="center" width="100%">
+<!-- // *** Barra di navigazione - fine *** // -->
+</body>
+
+</html>
